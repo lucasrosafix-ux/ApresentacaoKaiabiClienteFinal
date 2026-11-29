@@ -9,7 +9,7 @@ window.KP = {
     calmais:{n:'Calmais',g:'sono',l:'Para desacelerar a cabeça e encontrar equilíbrio no dia a dia.',c:'#172554'},
     treonato:{n:'Treonato Neuro',g:'foco',l:'A forma de magnésio escolhida por quem quer a cabeça em dia.',c:'#5B2A86'},
     omega:{n:'Ômega Super DHA & EPA',g:'foco',l:'Alta concentração de DHA e EPA, com selo MEG-3.',c:'#5B1F4F'},
-    magseven:{n:'Mag Seven',g:'energia',l:'Seis formas de magnésio num pote só.',c:'#2E2A7A'},
+    magseven:{n:'Mag Seven',g:'energia',l:'Sete formas de magnésio num pote só.',c:'#2E2A7A'},
     lithokit:{n:'LithoKit',g:'detox',l:'O trio da rotina de leveza num pedido só.',c:'#5E2366'},
     lithocaps:{n:'LithoCaps 90',g:'detox',l:'Minerais das algas do mar para a sua rotina.',c:'#5E2366'},
     lithopo:{n:'LithoCaps em Pó',g:'detox',l:'Os minerais do LithoCaps, em pó.',c:'#7B1D6E'},
