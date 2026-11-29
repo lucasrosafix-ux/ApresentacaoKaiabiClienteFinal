@@ -7,7 +7,7 @@ Toda mudança é feita por IA a partir de um comando do Lucas (voz ou texto). Na
 1. **Fonte única das regras:** `regras-do-plano.md`. Mudou regra → muda lá primeiro, depois em todos os arquivos da lista abaixo.
 2. **Tudo regenerável:** os PDFs, o convite 3D e a trilha têm gerador em `ferramentas/`. Nunca editar o resultado à mão quando existe gerador.
 3. **Sem saúde prometida, sem depoimento inventado, sem garantia de ganho.**
-4. **Verificar publicado** e **registrar no diário do Brain** (artefato 43103ed1-7972-4faa-97fc-fecca0efdb22).
+4. **Verificar publicado** e **registrar no diário do LK-1 (ex-Brain)** (artefato 43103ed1-7972-4faa-97fc-fecca0efdb22).
 
 ## Mapa
 | Caminho | O que é | Como muda |
