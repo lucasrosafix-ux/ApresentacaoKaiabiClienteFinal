@@ -33,10 +33,14 @@ v3:"Foi para isso que nasceu a Kaiabí: levar saúde natural às famílias, e ab
 v4:"Quem te mandou esta apresentação já faz parte. Veja o que mudou para essa pessoa.",
 v5:"Funciona em três passos, no seu tempo. Você faz o cadastro e recebe seus produtos. Usa, e conta sua experiência. Depois, compartilha com quem você conhece... com alguém do seu lado te ensinando o caminho.",
 v6:"No plano Diretor, você recebe R$ 1.800 em produtos... e paga R$ 1.260. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, você continua comprando com até 50% de desconto. E o seu lucro começa na primeira venda.",
+v5f:"Funciona simples. Você faz o seu cadastro como cliente, recebe os seus produtos em casa, e passa a comprar com desconto todo mês. Sem obrigação de vender nada.",
+v6f:"No plano Starter, você recebe R$ 400 em produtos... e paga R$ 280. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, as suas recompras saem com até 40% de desconto. A família bem cuidada, gastando menos.",
+v6r:"No plano Empreendedor, você recebe R$ 800 em produtos... e paga R$ 560. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois, você compra com até 50% de desconto, revende com lucro, e ganha também sobre a sua equipe.",
+v7f:"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que a sua família usa em casa. E se um dia quiser ganhar indicando, é só mudar de plano.",
 v7:"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que você usa em casa, ou revende com lucro. E se preferir começar menor, existem planos de entrada.",
 v8:"Esta condição vale agora, e pode mudar a qualquer momento. Toque em quero entrar, e faça o seu cadastro. Ficou alguma dúvida? Fale com quem te convidou. Te esperamos na Kaiabí."};
-const KEY=/^(família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|30%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
-const SPOKEN={'R$':0,'1.800':20,'1.260':22,'30%':16,'50%':18};
+const KEY=/^(família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|400|280|800|560|30%|40%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
+const SPOKEN={'R$':0,'1.800':20,'1.260':22,'400':17,'280':22,'800':16,'560':24,'30%':16,'40%':18,'50%':18};
 function phrases(txt){const words=txt.split(/\s+/);const out=[];let cur=[];
  words.forEach(w=>{cur.push(w);if(/[.?!:]$|\.\.\.$/.test(w)&&cur.length>=3||cur.length>=9){out.push(cur);cur=[]}});
  if(cur.length){if(cur.length<=2&&out.length)out[out.length-1].push(...cur);else out.push(cur)}
@@ -51,9 +55,9 @@ const SEG=[
  {a:()=>({fam:'v2a',renda:'v2b',neg:'v2c'})[goal],from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
  {a:'v3',from:()=>top(E('proposito')),to:()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6},
  {a:'v4',from:()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:3.5},
- {a:'v5',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
- {a:'v6',from:()=>top(E('planos'))-vh()*.04,to:()=>top($('#planos .stackv'))-vh()*.2,bar:true},
- {a:'v7',from:()=>top($('#planos .stackv'))-vh()*.2,to:()=>Math.max(top($('#planos .stackv'))-vh()*.2,top(E('planos'))+E('planos').offsetHeight-vh())},
+ {a:()=>goal==='fam'?'v5f':'v5',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
+ {a:()=>({fam:'v6f',renda:'v6r'})[goal]||'v6',from:()=>top(E('planos'))-vh()*.04,to:()=>top($('#planos .stackv'))-vh()*.2,bar:true},
+ {a:()=>goal==='fam'?'v7f':'v7',from:()=>top($('#planos .stackv'))-vh()*.2,to:()=>Math.max(top($('#planos .stackv'))-vh()*.2,top(E('planos'))+E('planos').offsetHeight-vh())},
  {a:'v8',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}
 ];
 const val=x=>typeof x==='function'?x():x;

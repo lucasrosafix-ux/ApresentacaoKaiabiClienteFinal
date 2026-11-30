@@ -260,8 +260,8 @@ h2{font-size:clamp(28px,8.4vw,38px);font-weight:800}
     <!-- 5 fácil -->
     <section class="sc" id="s5">
       <div class="eyebrow rv" data-at="0">Simples assim</div>
-      <h2 class="rv" data-at=".03" style="margin-bottom:22px">3 passos.<br><span class="gold">No seu tempo.</span></h2>
-      <div class="steps">
+      <h2 class="rv" data-at=".03" style="margin-bottom:22px" id="s5h">3 passos.<br><span class="gold">No seu tempo.</span></h2>
+      <div class="steps" id="s5steps">
         <div class="step rv" data-at=".12"><b>1</b><div>Faça o cadastro<small>e receba seus produtos em casa</small></div></div>
         <div class="step rv" data-at=".38"><b>2</b><div>Use e conte sua experiência<small>quem sente o resultado, indica com verdade</small></div></div>
         <div class="step rv" data-at=".6"><b>3</b><div>Compartilhe<small>com alguém do seu lado te ensinando o caminho</small></div></div>
@@ -271,15 +271,15 @@ h2{font-size:clamp(28px,8.4vw,38px);font-weight:800}
     <!-- 6 oferta -->
     <section class="sc" id="s6">
       <div class="offer">
-        <div class="eyebrow rv" data-at="0">Plano Diretor</div>
+        <div class="eyebrow rv" data-at="0" id="s6eye">Plano Diretor</div>
         <div class="recv rv" data-at=".02">Você recebe em produtos</div>
         <div class="big rv" data-at=".02"><span class="strike" id="strk"><small>R$</small><span id="cnt">0</span></span></div>
-        <div class="rv" data-at=".2"><div class="paybox"><div class="l">e paga<br>só</div><div class="p">R$ 1.260</div><div class="badge">-30%</div></div></div>
+        <div class="rv" data-at=".2"><div class="paybox"><div class="l">e paga<br>só</div><div class="p" id="s6pay">R$ 1.260</div><div class="badge">-30%</div></div></div>
         <div class="ticks">
-          <div class="tick rv" data-at=".5"><i>✓</i>Até 50% de desconto nas suas compras</div>
-          <div class="tick rv" data-at=".72"><i>✓</i>Lucro desde a primeira venda</div>
+          <div class="tick rv" data-at=".5"><i>✓</i><span id="s6t1">Até 50% de desconto nas suas compras</span></div>
+          <div class="tick rv" data-at=".72"><i>✓</i><span id="s6t2">Lucro desde a primeira venda</span></div>
         </div>
-        <p class="fine rv" data-at=".5">Desconto de 30% na adesão aplicado automaticamente no cadastro. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.</p>
+        <p class="fine rv" data-at=".5" id="s6fine">Desconto de 30% na adesão aplicado automaticamente no cadastro. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.</p>
       </div>
     </section>
 
@@ -290,7 +290,7 @@ h2{font-size:clamp(28px,8.4vw,38px);font-weight:800}
         <div class="no rv" data-at=".05"><span class="em">🧾</span><s>Taxa para entrar</s></div>
         <div class="yes rv" data-at=".2"><span class="em">📦</span>Produto na sua casa</div>
       </div>
-      <div class="pill rv" data-at=".72" style="margin-top:16px">✨ Existem planos de entrada menores</div>
+      <div class="pill rv" data-at=".72" style="margin-top:16px" id="s7pill">✨ Existem planos de entrada menores</div>
     </section>
 
     <!-- 8 cta -->
@@ -417,10 +417,14 @@ neg:"Montar um negócio do zero exige estoque, ponto, funcionário... e muito ri
 4:"Quem te mandou esta apresentação já faz parte. Veja o que mudou para essa pessoa.",
 5:"Funciona em três passos, no seu tempo. Você faz o cadastro e recebe seus produtos. Usa, e conta sua experiência. Depois, compartilha com quem você conhece... com alguém do seu lado te ensinando o caminho.",
 6:"No plano Diretor, você recebe R$ 1.800 em produtos... e paga R$ 1.260. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, você continua comprando com até 50% de desconto. E o seu lucro começa na primeira venda.",
+"5f":"Funciona simples. Você faz o seu cadastro como cliente, recebe os seus produtos em casa, e passa a comprar com desconto todo mês. Sem obrigação de vender nada.",
+"6f":"No plano Starter, você recebe R$ 400 em produtos... e paga R$ 280. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, as suas recompras saem com até 40% de desconto. A família bem cuidada, gastando menos.",
+"6r":"No plano Empreendedor, você recebe R$ 800 em produtos... e paga R$ 560. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois, você compra com até 50% de desconto, revende com lucro, e ganha também sobre a sua equipe.",
+"7f":"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que a sua família usa em casa. E se um dia quiser ganhar indicando, é só mudar de plano.",
 7:"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que você usa em casa, ou revende com lucro. E se preferir começar menor, existem planos de entrada.",
 8:"Esta condição vale agora, e pode mudar a qualquer momento. Toque em quero entrar, e faça o seu cadastro. Ficou alguma dúvida? Fale com quem te convidou. Te esperamos na Kaiabí."};
-const KEY=/^(família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|30%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
-const SPOKEN={'R$':0,'1.800':20,'1.260':22,'30%':16,'50%':18};
+const KEY=/^(família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|400|280|800|560|30%|40%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
+const SPOKEN={'R$':0,'1.800':20,'1.260':22,'400':17,'280':22,'800':16,'560':24,'30%':16,'40%':18,'50%':18};
 function phrases(txt){
   const words=txt.split(/\s+/);const out=[];let cur=[];
   words.forEach(w=>{cur.push(w);if(/[.?!:]$|\.\.\.$/.test(w)&&cur.length>=3||cur.length>=9){out.push(cur);cur=[]}});
@@ -430,16 +434,33 @@ function phrases(txt){
   ws.forEach(x=>{x.s=x.start/tot;x.e=x.end/tot});
   return {out,ws};
 }
+/* ---------- oferta por objetivo: quem só quer consumir vê o Starter ---------- */
+const OF={
+ fam:{eye:'Plano Starter · para consumir',tgt:400,pay:'R$ 280',t1:'Até 40% de desconto nas recompras',t2:'Sem obrigação de vender',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. No Starter, o desconto de até 40% vale nas recompras acima da ativação do mês (os primeiros R$ 100 do mês são em preço cheio). Não inclui ganhos de rede. Condição atual, pode mudar.',pill:'✨ Quer ganhar indicando? Basta mudar de plano',
+  h5:'3 passos.<br><span class="gold">Sem vender nada.</span>',st:[['Faça o cadastro como cliente','e receba seus produtos em casa'],['Use em família','produtos naturais no dia a dia'],['Recompre com desconto','até 40% todo mês']],
+  wa:'Assisti à apresentação da Kaiabí e quero ser cliente cadastrado (plano Starter) para comprar com desconto.',go:'Quero ser cliente<small>R$ 400 em produtos por R$ 280</small>'},
+ renda:{eye:'Plano Empreendedor',tgt:800,pay:'R$ 560',t1:'Até 50% de desconto nas suas compras',t2:'Lucro na revenda e ganhos sobre a sua equipe',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. Ganhos sobre a equipe até a 3ª geração. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.',pill:'✨ Existem planos de entrada menores',
+  wa:'Assisti à apresentação da Kaiabí e quero entender o plano Empreendedor para ter uma renda extra.',go:'Quero entrar<small>R$ 800 em produtos por R$ 560</small>'},
+ neg:{eye:'Plano Diretor',tgt:1800,pay:'R$ 1.260',t1:'Até 50% de desconto nas suas compras',t2:'Lucro desde a primeira venda',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.',pill:'✨ Existem planos de entrada menores',
+  wa:'Assisti à apresentação da Kaiabí e quero entender o plano Diretor para montar o meu negócio.',go:'Quero entrar<small>com 30% de desconto na adesão</small>'}};
+const H5=$('#s5h').innerHTML,ST5=$('#s5steps').innerHTML;
+function applyGoal(){const o=OF[goal]||OF.neg;
+  $('#s6eye').textContent=o.eye;$('#s6pay').textContent=o.pay;$('#s6t1').textContent=o.t1;$('#s6t2').textContent=o.t2;$('#s6fine').textContent=o.fine;$('#s7pill').textContent=o.pill;
+  $('#s5h').innerHTML=o.h5||H5;
+  $('#s5steps').innerHTML=o.st?o.st.map(([a,b],i)=>`<div class="step rv" data-at="${[.12,.38,.6][i]}"><b>${i+1}</b><div>${a}<small>${b}</small></div></div>`).join(''):ST5;
+  $('#goBtn').querySelector('span').innerHTML=o.go;
+  const h=waMsg(`Oi, ${first}! ${o.wa}`);if(h)$('#waBtn').href=h;}
 /* ---------- cenas ---------- */
 let goal=null;
+const PRE=(location.hash.match(/[#&]g=(fam|renda|neg)/)||[])[1]||null;
 const S=[
  {id:'s1',a:'v1',t:1,bg:'video',wait:true},
  {id:'s2',a:()=>({fam:'v2a',renda:'v2b',neg:'v2c'})[goal],t:()=>goal,bg:'d'},
  {id:'s3',a:'v3',t:3,bg:'s',flash:true},
  {id:'s4',a:'v4',t:4,bg:'deep',hold:4.5},
- {id:'s5',a:'v5',t:5,bg:'s'},
- {id:'s6',a:'v6',t:6,bg:'deep'},
- {id:'s7',a:'v7',t:7,bg:'deep'},
+ {id:'s5',a:()=>goal==='fam'?'v5f':'v5',t:()=>goal==='fam'?'5f':5,bg:'s'},
+ {id:'s6',a:()=>({fam:'v6f',renda:'v6r'})[goal]||'v6',t:()=>({fam:'6f',renda:'6r'})[goal]||6,bg:'deep'},
+ {id:'s7',a:()=>goal==='fam'?'v7f':'v7',t:()=>goal==='fam'?'7f':7,bg:'deep'},
  {id:'s8',a:'v8',t:8,bg:'video',end:true}
 ];
 const val=x=>typeof x==='function'?x():x;
@@ -491,13 +512,13 @@ function tick(){
   renderCap(d?Math.min(1,(t-0.15)/(d-0.35)):-1);
   $('#'+S[idx].id).querySelectorAll('.rv').forEach(r=>{if(p>=+r.dataset.at)r.classList.add('in')});
   const id=S[idx].id;
-  if(id==='s6'){const c=Math.min(1,Math.max(0,(p-.02)/.16));$('#cnt').textContent=Math.round(1800*(1-Math.pow(1-c,3))).toLocaleString('pt-BR');if(p>.2)$('#strk').classList.add('x')}
+  if(id==='s6'){const c=Math.min(1,Math.max(0,(p-.02)/.16));$('#cnt').textContent=Math.round((OF[goal]||OF.neg).tgt*(1-Math.pow(1-c,3))).toLocaleString('pt-BR');if(p>.2)$('#strk').classList.add('x')}
   if(id==='s7'&&p>.3)$('#morph').classList.add('done');
   const target=muted?0:(voice.paused||voice.ended?(S[idx].end?.42:.3):.13);vol+=(target-vol)*.05;music.volume=Math.max(0,Math.min(1,vol));
 }
 voice.addEventListener('ended',()=>{
   const sc=S[idx];if(!sc)return;
-  if(sc.wait){$('#choices').classList.add('wait');return}
+  if(sc.wait){if(PRE&&!goal){const b=$(`.ch[data-g="${PRE}"]`);if(b){setTimeout(()=>{if(!goal)b.click()},1600)}}$('#choices').classList.add('wait');return}
   if(sc.end)return;
   advT=setTimeout(()=>{if(!paused&&!$('#exit').classList.contains('on'))next()},(sc.hold||1.1)*1000);
 });
@@ -509,7 +530,7 @@ function pause(on){paused=on;if(on){voice.pause();clearTimeout(advT)}else if(!vo
 $$('.ch').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();goal=b.dataset.g;$$('.ch').forEach(x=>x.classList.toggle('pick',x===b));$('#choices').classList.remove('wait');
   try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
-  $('#imgD').src=G[goal].d;$('#imgS').src=G[goal].s;track('objetivo_'+goal);
+  $('#imgD').src=G[goal].d;$('#imgS').src=G[goal].s;track('objetivo_'+goal);applyGoal();
   $('#ctaH').innerHTML={fam:'Sua família<br><span class="gold">merece isso.</span>',renda:'Seu dinheiro extra<br><span class="gold">começa aqui.</span>',neg:'Seu negócio<br><span class="gold">começa hoje.</span>'}[goal];
   burst(30,b);setTimeout(()=>show(1),650);
 }));
@@ -546,7 +567,7 @@ $('#exX').addEventListener('click',closeExit);
 $('#exForm').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);const n=String(f.get('n')).trim(),w=String(f.get('w')).trim();
   track('lead');
-  const msg=`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero saber mais sobre os 30% de desconto na adesão.`;
+  const msg=goal==='fam'?`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero ser cliente cadastrado (plano Starter): R$ 400 em produtos por R$ 280 e depois até 40% de desconto. Como faço?`:`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero saber mais sobre os 30% de desconto na adesão.`;
   const u=waMsg(msg);burst(80);
   setTimeout(()=>{if(u)location.href=u;else location.href=CAD},450);
 });
