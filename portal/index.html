@@ -219,10 +219,14 @@ video.preview{max-height:58vh;background:#000}
 .obj button small{display:block;font-weight:600;font-size:13px;color:rgba(255,255,255,.75)}
 .obj button i{font-style:normal;font-size:28px}
 .obj button.on{background:rgba(214,198,145,.22);border-color:var(--gold)}
+.intro{display:grid;gap:12px;margin-top:18px}.intro div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.1)}.intro i{grid-row:span 2;font-style:normal;font-size:28px;align-self:center}.intro b{font-size:16px}.intro span{font-size:13.5px;color:rgba(255,255,255,.8)}
 .onb .prog{display:flex;gap:6px;margin-top:20px}.onb .prog i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.2)}.onb .prog i.on{background:var(--gold)}
 .found{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(1,119,97,.35);font-weight:700;font-size:14px}
 
 /* efeitos */
+#tourHl{position:fixed;z-index:120;border-radius:20px;box-shadow:0 0 0 9999px rgba(36,21,38,.62),0 0 0 3px var(--gold);pointer-events:none;transition:all .25s}
+#tourBx{position:fixed;z-index:121;padding:16px;border-radius:20px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:fin .25s ease}
+.help{width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-weight:800;color:var(--roxo)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:100;width:100%;height:100%}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:110;padding:12px 18px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .25s ease;max-width:90vw;text-align:center}
 @media(min-width:1000px){.toast{bottom:32px}}
@@ -247,6 +251,7 @@ video.preview{max-height:58vh;background:#000}
     <button data-v="cont"><i>🎬</i>Conteúdo</button>
     <button data-v="apr"><i>🎓</i>Aprender</button>
     <button data-v="eu"><i>🏅</i>Eu</button>
+    <button data-act="tour"><i>❓</i>Como funciona</button>
     <div class="foot">Seus dados ficam neste aparelho. <a href="#" data-act="backup" style="color:var(--roxo);font-weight:800">Fazer cópia</a></div>
   </aside>
 
@@ -255,6 +260,7 @@ video.preview{max-height:58vh;background:#000}
     <span class="sp"></span>
     <span class="chipstat fire" id="tStreak" title="Dias seguidos">🔥 0</span>
     <span class="chipstat gem" id="tXp" title="Pontos de experiência">💎 0</span>
+    <button class="help" data-act="tour" aria-label="Como funciona">?</button>
   </header>
 
   <main class="main" id="main">
@@ -329,7 +335,17 @@ video.preview{max-height:58vh;background:#000}
   <div class="in">
     <svg class="logo" viewBox="4100 12500 12800 4660"></svg>
     <div class="prog"><i class="on"></i><i></i><i></i></div>
-    <div class="stp on" data-st="1">
+    <div class="stp" data-st="0">
+      <h1>Seu aliado de 10 minutos por dia.</h1>
+      <p>O Portal Kaiabí faz o trabalho pesado por você. Você só escolhe e toca.</p>
+      <div class="intro">
+        <div><i>🎯</i><b>3 missões por dia</b><span>Postar, falar com alguém e aprender. Cada uma é 1 toque.</span></div>
+        <div><i>⚡</i><b>Tudo pronto</b><span>Mensagens, links, stories e reels já saem com o seu nome e o seu WhatsApp.</span></div>
+        <div><i>🌱</i><b>Você evolui jogando</b><span>Pontos, níveis, sequência de dias e conquistas mostram o seu progresso.</span></div>
+      </div>
+      <button class="btn g w" id="oIntro" style="margin-top:20px">Começar · leva 30 segundos</button>
+    </div>
+    <div class="stp" data-st="1">
       <h1>Seu portal, pronto em 30 segundos.</h1>
       <p>Qual é o apelido da sua loja? É o final do seu link: kaiabishop.com.br/<b>apelido</b>.</p>
       <label class="lb">Apelido da loja</label>
@@ -394,6 +410,14 @@ const PK=Object.keys(P);
 const TOP=['magseven','omega','calmais','curcu','coq10','nac','treonato','lithokit','powerfit','protector','polivit','golden'].filter(k=>P[k]);
 const pimg=k=>`${SHOP}/img/p-${k}.webp`,tim=k=>`${SHOP}/img/t-${k}.webp`;
 
+/* ---------------- métricas anônimas de uso (Central do administrador) ---------------- */
+const MED=(()=>{const U='https://arkyikyfhuiddpfhvbzf.supabase.co/rest/v1/rpc/registrar';
+ const ON=/(^|\.)kaiabishop\.com\.br$/.test(location.hostname);let vid='';try{vid=localStorage.getItem('k_vid')||'';if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^A-Za-z0-9]/g,'').slice(0,32);localStorage.setItem('k_vid',vid)}}catch(e){vid='tmp'+Math.random().toString(36).slice(2,14)}
+ let q=[],tm=0;const quem=()=>S&&S.me?(S.me.slug||('login:'+(S.me.l||'').toLowerCase())):'';
+ const flush=()=>{const d=quem();if(!q.length||!ON||!d){if(!d)return;q=[];return}const body=JSON.stringify({app:'portal',vid,dist:d,e:q.splice(0,25)});fetch(U,{method:'POST',keepalive:true,headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'},body}).catch(()=>{});if(q.length)flush()};
+ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+ return{ev(t,x,p){q.push({t,...(x?{x}:{}),...(p?{p}:{})});clearTimeout(tm);tm=setTimeout(flush,2500)}}})();
+
 /* ---------------- estado (fica neste aparelho) ---------------- */
 const KEY='kp2';
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -436,7 +460,7 @@ function nivel(xp=S.xp){let i=0;J.niveis.forEach((n,k)=>{if(xp>=n.xp)i=k});retur
 function ganhar(xp,motivo){
   const antes=nivel();S.xp+=xp;S.hist[hoje()]=(S.hist[hoje()]||0)+xp;save();
   const f=document.createElement('div');f.className='xpf';f.textContent='+'+xp+' XP';f.style.left=(lastTap.x-30)+'px';f.style.top=(lastTap.y-30)+'px';document.body.append(f);setTimeout(()=>f.remove(),1200);
-  const depois=nivel();if(depois>antes){const n=J.niveis[depois];$('#luE').textContent=n.e;$('#luT').textContent='Você virou '+n.n+'!';$('#luS').textContent=n.s;setTimeout(()=>{$('#lvup').classList.add('on');confete(160);ding('big')},500);if(depois>=2)badge('n3')}
+  const depois=nivel();if(depois>antes){MED.ev('nivel',{n:depois});const n=J.niveis[depois];$('#luE').textContent=n.e;$('#luT').textContent='Você virou '+n.n+'!';$('#luS').textContent=n.s;setTimeout(()=>{$('#lvup').classList.add('on');confete(160);ding('big')},500);if(depois>=2)badge('n3')}
   render();
 }
 $('#luOk').onclick=()=>$('#lvup').classList.remove('on');
@@ -472,12 +496,12 @@ function missoesHoje(){
 const licaoDoDia=()=>{for(const u of J.unidades)for(const id of u.licoes)if(!S.les[id])return id;const all=J.unidades.flatMap(u=>u.licoes);return all[nDia()%all.length]};
 function cumprir(tipo){
   const ms=missoesHoje();if(!ms.includes(tipo)||S.dia.ok[tipo])return false;
-  S.dia.ok[tipo]=1;marcarDia();save();confete(70,lastTap.x,lastTap.y);ding();ganhar(J.missoes[tipo].xp);
+  S.dia.ok[tipo]=1;marcarDia();save();MED.ev('missao',{m:tipo,st:S.streak.n});confete(70,lastTap.x,lastTap.y);ding();ganhar(J.missoes[tipo].xp);
   if(ms.every(m=>S.dia.ok[m])&&!S.dia.bau)setTimeout(abrirBau,700);
   return true;
 }
 function abrirBau(){
-  S.dia.bau=true;save();const dica=J.bau[nDia()%J.bau.length];const bonus=[10,15,20,30][Math.floor(Math.random()*4)];
+  S.dia.bau=true;save();MED.ev('bau',{st:S.streak.n});const dica=J.bau[nDia()%J.bau.length];const bonus=[10,15,20,30][Math.floor(Math.random()*4)];
   badge('bau');confete(200);ding('big');
   sheet(`<div style="text-align:center"><div style="font-size:70px">🎁</div><h2 style="margin-top:6px">Dia completo!</h2><p class="mut" style="margin:6px 0 14px">Você fechou as 3 missões. Bônus surpresa:</p><div class="pill v" style="font-size:18px;padding:10px 18px">+${bonus} XP</div><div class="card" style="margin-top:16px;text-align:left"><b>💡 ${esc(dica)}</b></div><button class="btn v w" style="margin-top:16px" data-close>Fechar</button></div>`);
   ganhar(bonus);
@@ -499,10 +523,11 @@ async function enviar(modo,texto,{files,tipo}={}){
   else if(modo==='share'){
     try{if(files&&navigator.canShare&&navigator.canShare({files}))await navigator.share({files,text:texto});else if(navigator.share)await navigator.share({text:texto});else{await navigator.clipboard.writeText(texto);toast('Copiado: cole onde quiser')}}catch(e){ok=false}
   }
-  if(ok&&tipo)registrar(tipo);
+  if(ok&&tipo)registrar(tipo,modo);
   return ok;
 }
-function registrar(tipo){
+function registrar(tipo,modo){
+  MED.ev('envio',{tipo,modo:modo||'arquivo',st:S.streak.n});
   const m={convite:'convites',cliente:'clientes',recompra:'recompras',retorno:'retornos',post:'midias',reel:'midias'}[tipo];
   if(m){S.st[m]++;save()}
   if(tipo==='convite'){badge('conv1');if(S.st.convites>=10)badge('conv10')}
@@ -546,6 +571,7 @@ async function story(k){
 }
 const legendaProd=k=>{const p=P[k],lk=L();return `${p.n} 🌿\n${p.l||''}${p.p?`\n\n${brl(p.p)} o pote`+(p.c3?` · ou leve 3 em até 6x de ${brl(p.c3/6)} sem juros`:p.c6?` · ou leve 6 em até 6x de ${brl(p.c6/6)} sem juros`:''):''}\n\nPeça comigo: ${lk.produto(k)||'wa.me/'+S.me.w}\nQuem usa todo mês paga até 40% menos sendo cliente cadastrado. Me pergunta!`};
 async function abrirStory(k,missao){
+  MED.ev('story',null,k);
   sheet(`<span class="pill">📲 Story pronto</span><h2 style="margin-top:8px">${esc(P[k].n)}</h2><p class="mut sm">1080×1920 com o seu nome e WhatsApp.</p><div id="stPrev" style="text-align:center;padding:30px 0" class="mut">Montando a arte…</div><label class="lb">Legenda (já com o seu link)</label><textarea class="inp" id="stCap">${esc(legendaProd(k))}</textarea>
   <div class="acts" style="margin-top:12px"><button class="btn v" id="stShare">Postar</button><button class="btn o" id="stDl">Baixar</button><button class="btn o" id="stCp">Legenda</button></div>
   <p class="xs mut" style="margin-top:10px">No celular, "Postar" abre o WhatsApp, o Instagram e os outros apps com a imagem. A legenda é copiada junto.</p>`);
@@ -562,7 +588,7 @@ function baixar(url,nome){const a=document.createElement('a');a.href=url;a.downl
 let LIB=[];try{LIB=await fetch('m/pecas.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
 const legendaPeca=x=>{const lk=L();return `${x.hook}\n${x.sub?x.sub+'\n':''}\nPeça comigo: ${lk.produto(x.prod)||'wa.me/'+(S.me?.w||'')}`};
 async function abrirPeca(id){
-  const x=LIB.find(p=>p.id===id);if(!x)return;const video=x.fmt==='reel';
+  const x=LIB.find(p=>p.id===id);if(!x)return;const video=x.fmt==='reel';MED.ev('conteudo',{id});
   sheet(`<span class="pill">${video?'🎬 Reel':x.fmt==='story'?'📲 Story':'🖼️ Post'}</span><h2 style="margin-top:8px">${esc(x.hook)}</h2>
    ${video?`<video class="preview" src="m/${x.file}" poster="m/${x.poster}" controls playsinline></video>`:`<img class="preview" src="m/${x.file}" alt="">`}
    <label class="lb">Legenda (já com o seu link)</label><textarea class="inp" id="pCap">${esc(legendaPeca(x))}</textarea>
@@ -595,7 +621,7 @@ function licao(id){
     });
   };
   const fim=acertos=>{
-    const primeira=!S.les[id];const perfeito=acertos===quiz.length;S.les[id]=Math.max(S.les[id]||0,quiz.length?acertos/quiz.length:1);
+    const primeira=!S.les[id];const perfeito=acertos===quiz.length;MED.ev('licao',{id,a:acertos,n:quiz.length});S.les[id]=Math.max(S.les[id]||0,quiz.length?acertos/quiz.length:1);
     if(primeira){S.st.licoes++}save();
     if(['pl1','pl2','pl3'].every(x=>S.les[x]===1))badge('plano');if(S.les.pr2===1)badge('anvisa');
     sheet(`<div style="text-align:center"><div style="font-size:64px">${perfeito?'🏆':'👏'}</div><h2 style="margin-top:6px">${perfeito?'Gabaritou!':'Lição concluída'}</h2><p class="mut" style="margin:6px 0 16px">${quiz.length?`${acertos} de ${quiz.length} acertos.`:''} ${primeira?'':'Revisão feita.'}</p><button class="btn v w" data-close>Continuar</button></div>`);
@@ -731,6 +757,35 @@ function render(){
   if(cur==='eu')renderEu();if(cur==='apr')renderApr();
 }
 
+/* ---------------- tour guiado (primeira vez e no botão ?) ---------------- */
+const vis=sel=>$$(sel).find(e=>e.offsetParent!==null&&e.getBoundingClientRect().width>0);
+const TOUR=[
+ {s:()=>$('#v-hoje .hero'),t:'Seu dia',x:'Aqui você vê as missões do dia, o seu nível e quantos pontos faltam para o próximo.'},
+ {s:()=>$('#missoes'),t:'3 missões, 1 toque cada',x:'Toque numa missão: o texto, o link e a arte já vêm prontos. É só escolher para quem mandar.'},
+ {s:()=>$('#bau'),t:'O baú',x:'Fechou as 3 missões? Abre o baú: tem bônus surpresa e uma dica. Fazer todo dia mantém a sua sequência 🔥.'},
+ {s:()=>$('.quick'),t:'Atalhos',x:'Sua loja, convite, cliente cadastrado e story prontos, para quando aparecer uma oportunidade.'},
+ {s:()=>vis('[data-v="comp"]'),t:'Compartilhar',x:'Todos os seus links, com mensagem pronta para clientes e para convidar.'},
+ {s:()=>vis('[data-v="cont"]'),t:'Conteúdo',x:'Reels, stories e posts com o rótulo original. A legenda sai com o seu link.'},
+ {s:()=>vis('[data-v="apr"]'),t:'Aprender',x:'Lições de 2 minutos com quiz: plano, produtos e como vender sem prometer o que não pode.'},
+ {s:()=>vis('[data-v="eu"]'),t:'Você',x:'Suas conquistas, a meta da semana e o lembrete diário na agenda. Pronto! Vamos para a 1ª missão?'}
+];
+function tour(i=0){
+  if(cur!=='hoje')ir('hoje');$('#tourBx')?.remove();$('#tourHl')?.remove();
+  if(i>=TOUR.length){S.tour=1;save();MED.ev('tour',{passo:i,fim:'1'});const m=missoesHoje().find(x=>!S.dia.ok[x]);if(m)setTimeout(()=>acao(m),300);return}
+  const T=TOUR[i],el=T.s();if(!el)return tour(i+1);
+  MED.ev('tour',{passo:i+1});
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(()=>{
+    const r=el.getBoundingClientRect(),pad=8;
+    const hl=document.createElement('div');hl.id='tourHl';Object.assign(hl.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});document.body.append(hl);
+    const bx=document.createElement('div');bx.id='tourBx';bx.innerHTML=`<div class="xs" style="color:var(--goldD);font-weight:800">${i+1} de ${TOUR.length}</div><h3 style="margin:4px 0 6px">${esc(T.t)}</h3><p class="sm">${esc(T.x)}</p><div class="row" style="margin-top:12px"><button class="btn o s" id="tSk">Pular</button><span class="sp"></span><button class="btn v s" id="tNx">${i===TOUR.length-1?'Fazer a 1ª missão':'Próximo'}</button></div>`;document.body.append(bx);
+    const below=r.top+r.height/2<innerHeight/2;const bw=Math.min(340,innerWidth-24);bx.style.width=bw+'px';bx.style.left=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2))+'px';
+    if(below)bx.style.top=Math.min(innerHeight-200,r.bottom+pad+12)+'px';else bx.style.bottom=Math.max(12,innerHeight-r.top+pad+12)+'px';
+    $('#tNx').onclick=()=>tour(i+1);$('#tSk').onclick=()=>{$('#tourBx')?.remove();$('#tourHl')?.remove();S.tour=1;save();MED.ev('tour',{passo:i+1,pulou:1})};
+  },420);
+}
+addEventListener('resize',()=>{if($('#tourBx')){const i=+($('#tourBx .xs').textContent.split(' ')[0])-1;tour(i)}});
+
 /* navegação */
 let cur='hoje';
 function ir(v){cur=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo({top:0});
@@ -739,7 +794,7 @@ $$('[data-v]').forEach(b=>b.onclick=()=>ir(b.dataset.v));
 $$('#segComp button').forEach(b=>b.onclick=()=>{segC=b.dataset.s;$$('#segComp button').forEach(x=>x.classList.toggle('on',x===b));renderComp()});
 $$('#segCont button').forEach(b=>b.onclick=()=>{segT=b.dataset.s;$$('#segCont button').forEach(x=>x.classList.toggle('on',x===b));renderCont()});
 $$('.quick [data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='story')return abrirStory(prodDia());if(q==='loja')return L().loja?roteiro('cliente'):(ir('comp'));roteiro(q)});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;e.preventDefault();if(a.dataset.act==='backup')backup();if(a.dataset.act==='perfil'){fecha();abrirOnb(2)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;e.preventDefault();if(a.dataset.act==='backup')backup();if(a.dataset.act==='tour'){fecha();tour(0)}if(a.dataset.act==='perfil'){fecha();abrirOnb(2)}});
 
 /* cópia de segurança (os dados ficam no aparelho) */
 function backup(){const code=b64e(S);sheet(`<h2>Cópia dos seus dados</h2><p class="mut sm" style="margin:6px 0 10px">Guarde este código (por exemplo, mande para você mesmo no WhatsApp). No outro aparelho, toque em "Restaurar cópia" e cole.</p><textarea class="inp" id="bk" readonly>${code}</textarea><div class="row" style="margin-top:12px"><button class="btn v" id="bkC">Copiar código</button><a class="btn o" href="${waUrl('Cópia do meu Portal Kaiabí: '+code)}" target="_blank" rel="noopener">Mandar para mim</a></div>`);$('#bkC').onclick=()=>enviar('copy',code)}
@@ -751,22 +806,24 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 /* ---------------- boas-vindas ---------------- */
 let OB={};
 function abrirOnb(st=1){const me=S.me||{};OB={...me};$('#oSlug').value=me.slug||'';$('#oN').value=me.n||'';$('#oW').value=me.w?fmtWa(me.w):'';$('#oL').value=me.l||'';passo(st);$('#onb').classList.add('on')}
-function passo(n){$$('#onb .stp').forEach(s=>s.classList.toggle('on',+s.dataset.st===n));$$('#onb .prog i').forEach((x,i)=>x.classList.toggle('on',i<n));$$('#oObj button').forEach(b=>b.classList.toggle('on',b.dataset.o===OB.obj))}
+function passo(n){$('#onb .prog').style.visibility=n?'visible':'hidden';$$('#onb .stp').forEach(s=>s.classList.toggle('on',+s.dataset.st===n));$$('#onb .prog i').forEach((x,i)=>x.classList.toggle('on',i<n));$$('#oObj button').forEach(b=>b.classList.toggle('on',b.dataset.o===OB.obj))}
 $('#oBusca').onclick=async()=>{const s=slugify($('#oSlug').value);if(!s||s==='consultor'){toast('Digite o apelido da sua loja');return}$('#oBusca').textContent='Buscando…';
   try{const d=await fetch(SB+'loja',{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'},body:JSON.stringify({p_slug:s})}).then(r=>r.ok?r.json():null);
     if(d&&d.nome){OB={...OB,slug:s,n:d.nome,w:normWa(d.wa),l:d.login||OB.l||''};$('#oFound').innerHTML=`<div class="found">✓ Achei: ${esc(d.nome)}${d.cidade?' · '+esc(d.cidade):''}</div>`;$('#oN').value=OB.n;$('#oW').value=fmtWa(OB.w);$('#oL').value=OB.l;setTimeout(()=>passo(2),700)}
     else{$('#oFound').innerHTML=`<div class="found" style="background:rgba(255,255,255,.12)">Não achei essa loja. Confira o apelido ou toque em "Ainda não tenho loja".</div>`}}catch(e){toast('Sem conexão agora');}
   $('#oBusca').textContent='Buscar minha loja'};
 $('#oSlug').addEventListener('keydown',e=>{if(e.key==='Enter')$('#oBusca').click()});
+$('#oIntro').onclick=()=>passo(1);
 $('#oManual').onclick=e=>{e.preventDefault();OB.slug='';passo(2)};
 $('#oNext2').onclick=()=>{const n=$('#oN').value.trim(),w=normWa($('#oW').value),l=normLogin($('#oL').value);if(n.length<2){toast('Digite o seu nome');return}if(w.length<12){toast('Confira o seu WhatsApp com DDD');return}if(!l){toast('Digite o seu login de cadastro');return}OB={...OB,n,w,l};passo(3)};
 $$('#oObj button').forEach(b=>b.onclick=()=>{OB.obj=b.dataset.o;passo(3)});
 $('#oFim').onclick=()=>{if(!OB.obj){toast('Escolha uma opção');return}const novo=!S.me;S.me={n:OB.n,w:OB.w,l:OB.l,slug:OB.slug||'',obj:OB.obj};if(!Object.keys(S.dia.ok||{}).length)delete S.dia.ms;save();$('#onb').classList.remove('on');render();
-  if(novo){confete(180);ding('big');S.xp+=20;S.hist[hoje()]=(S.hist[hoje()]||0)+20;save();render();setTimeout(()=>sheet(`<div style="text-align:center"><div style="font-size:64px">🌱</div><h2 style="margin-top:6px">Bem-vindo(a), ${esc(first())}!</h2><p class="mut" style="margin:8px 0 6px">Você já ganhou os primeiros <b>20 XP</b> só por chegar aqui.</p><p class="sm mut">Todo dia tem 3 missões de 1 toque. Faça a primeira agora: leva menos de 1 minuto.</p><button class="btn v w" style="margin-top:16px" id="go1">Fazer a primeira missão</button></div>`),500);setTimeout(()=>{const g=$('#go1');if(g)g.onclick=()=>{fecha();acao(missoesHoje()[0])}},600)}else toast('Dados atualizados ✓')};
+  MED.ev('onboarding',{obj:S.me.obj,loja:S.me.slug?1:0});
+  if(novo){confete(180);ding('big');S.xp+=20;S.hist[hoje()]=(S.hist[hoje()]||0)+20;save();render();setTimeout(()=>{sheet(`<div style="text-align:center"><div style="font-size:64px">🌱</div><h2 style="margin-top:6px">Bem-vindo(a), ${esc(first())}!</h2><p class="mut" style="margin:8px 0 6px">Você já ganhou os primeiros <b>20 XP</b> só por chegar aqui.</p><p class="sm mut">Vou te mostrar o portal em 30 segundos. Depois é só fazer a primeira missão.</p><button class="btn v w" style="margin-top:16px" id="go1">Me mostra</button><button class="btn o w" style="margin-top:10px" id="go2">Pular e fazer a 1ª missão</button></div>`);$('#go1').onclick=()=>{fecha();setTimeout(tour,350)};$('#go2').onclick=()=>{fecha();S.tour=1;save();acao(missoesHoje()[0])}},500)}else toast('Dados atualizados ✓')};
 
 /* início */
 checarSequencia();
-if(!S.me)abrirOnb(1);else render();
+if(!S.me)abrirOnb(0);else{render();if(S.abriu!==hoje()){S.abriu=hoje();save();MED.ev('abriu',{st:S.streak.n,xp:S.xp})}if(!S.tour)setTimeout(tour,900)}
 const h0=location.hash.slice(1);if(['comp','cont','apr','eu'].includes(h0))ir(h0);
 })();
 </script>

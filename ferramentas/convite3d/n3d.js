@@ -15,7 +15,7 @@ if(C.v&&/^https?:\/\//.test(C.v)){const v=$('#pVid');v.href=C.v;v.hidden=false;v
 const pots=$('#pPots');['calmais','omega','curcu','magseven','protector'].forEach(p=>{const im=new Image();im.src='../../apresentacao/p/p-'+p+'.webp';im.alt='';pots.appendChild(im)});
 const goCad=e=>{e&&e.preventDefault();track('cadastro');try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(_){};location.href=CAD};
 $('#nGo').href=CAD;$('#nGo').addEventListener('click',goCad);$('#nxGo').addEventListener('click',goCad);
-const wh=waMsg(`Oi, ${first}! Assisti à apresentação da Kaiabí e fiquei com uma dúvida.`);if(wh)$('#nWa').href=wh;else $('#nWa').style.display='none';
+const wh=waMsg(`Oi, ${first}! Assisti à apresentação da Kaiabí e fiquei com uma dúvida.`);if(wh)$('#nWa').href=wh;else $('#nWa').style.display='none';$('#nWa').addEventListener('click',()=>track('whatsapp'));
 /* CTA da institucional vira cadastro */
 const plant=$('#plant');if(plant)plant.textContent='Quero entrar: plantar a minha floresta';
 const acc=$('#accept');if(acc)acc.innerHTML=`<a href="${CAD}" style="color:#d6c691;font-weight:800">Fazer meu cadastro agora →</a>`;
@@ -65,7 +65,7 @@ const voice=$('#nvoice'),mus=$('#nmus');
 let idx=-1,cap=null,lastPi=-2,running=false,manual=false,muted=false,vol=0,advT=0,ended=false,cur=0;
 document.body.classList.add('locked');
 function play(i){
- clearTimeout(advT);idx=i;lastPi=-2;const s=SEG[i];const k=val(s.a);
+ clearTimeout(advT);idx=i;lastPi=-2;const s=SEG[i];const k=val(s.a);if(i>0)track('cena_'+(i+1));
  cap=phrases(T[k]);voice.src='../a/'+k+'.mp3';voice.currentTime=0;voice.play().catch(()=>{});
  if(s.bar){document.body.classList.add('barOn');$('#nbar').classList.add('on')}
  if(s.end){track('fim');$('#plant')?.classList.add('pulse');setTimeout(()=>{idle=setTimeout(openExit,25000)},1000)}
@@ -118,7 +118,14 @@ document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&idx>=
 $('#nxX').addEventListener('click',closeExit);
 $('#nxF').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const n=String(f.get('n')).trim(),w=String(f.get('w')).trim();track('lead');
  const u=waMsg(`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero saber mais sobre os 30% de desconto na adesão.`);location.href=u||CAD});
-function track(ev){try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'kaiabi_convite3d',step:ev,login})}catch(_){}}
+const MED=(()=>{const U='https://arkyikyfhuiddpfhvbzf.supabase.co/rest/v1/rpc/registrar',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFya3lpa3lmaHVpZGRwZmh2YnpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzgyMTEsImV4cCI6MjExMTQ1NDIxMX0.V-rJrAba3eH-lE6eLK3iTJBnxzQQbHXF6dY5LDkF1BQ';
+ const ON=/(^|\.)kaiabishop\.com\.br$/.test(location.hostname);let vid='';try{vid=localStorage.getItem('k_vid')||'';if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^A-Za-z0-9]/g,'').slice(0,32);localStorage.setItem('k_vid',vid)}}catch(e){vid='tmp'+Math.random().toString(36).slice(2,14)}
+ let q=[],tm=0;const flush=()=>{if(!q.length||!ON||!login){q=[];return}const body=JSON.stringify({app:'convite',vid,dist:login,e:q.splice(0,25)});fetch(U,{method:'POST',keepalive:true,headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body}).catch(()=>{});if(q.length)flush()};
+ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+ return{ev(t,x){q.push(x?{t,x}:{t});clearTimeout(tm);tm=setTimeout(flush,2000)}}})();
+function track(ev){try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'kaiabi_convite3d',step:ev,login})}catch(_){}
+ try{const V={v:'3d'};let m;if(ev==='inicio')MED.ev('cena',{n:1,...(V||{})});else if((m=/^objetivo_(\w+)/.exec(ev)))MED.ev('objetivo',{g:m[1],...(V||{})});else if((m=/^cena_(\d+)/.exec(ev)))MED.ev('cena',{n:+m[1],...(V||{})});else if(['cadastro','lead','fim','whatsapp'].includes(ev))MED.ev(ev,V)}catch(_){}}
+try{MED.ev('abriu',{v:'3d'})}catch(_){}
 window.__n={play:i=>{running=true;document.body.classList.remove('locked');$('#ng').classList.add('off');play(i)},seek:f=>{voice.currentTime=(voice.duration||10)*f},pick:g=>$('#nsheet .nch[data-g='+g+']').click()};
 frame();
 })();
