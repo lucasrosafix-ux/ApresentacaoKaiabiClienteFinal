@@ -13,10 +13,10 @@ Toda mudança é feita por IA a partir de um comando do Lucas (voz ou texto). Na
 | Caminho | O que é | Como muda |
 |---|---|---|
 | `apresentacao/index.html` | Institucional 3D (sem narração, termina em convite). | Editar o texto; números conforme `regras-do-plano.md`. Fotos em `apresentacao/p/`. Vídeos de abertura gerados no Higgsfield (originais 4K no backup privado). |
-| `convite/index.html` | Convite do distribuidor em Stories, narrado. Textos da narração no objeto `T` (cenas 1, fam, renda, neg, 3–8). Config do distribuidor em `#c=<base64url {n,l,w,f,v}>`. | Mudou texto de `T` → regenerar o `.mp3` da cena com a mesma voz (Higgsfield, text2speech_v2, ElevenLabs, Livia) e o mesmo nome em `convite/a/`. |
+| `convite/index.html` | Convite do distribuidor em Stories, narrado. O objetivo escolhido define o plano mostrado (objeto `OF`): família → Starter (v5f/v6f/v7f), renda → Empreendedor (v6r), negócio → Diretor (v6). `#g=fam` abre direto no caminho do consumidor (usado pela loja). Textos da narração no objeto `T` (cenas 1, fam, renda, neg, 3–8). Config do distribuidor em `#c=<base64url {n,l,w,f,v}>`. | Mudou texto de `T` → regenerar o `.mp3` da cena com a mesma voz (Higgsfield, text2speech_v2, ElevenLabs, Livia) e o mesmo nome em `convite/a/`. |
 | `convite/3d/index.html` | Convite 3D narrado (gerado). | Não editar à mão: `python3 ferramentas/convite3d/gerar.py` (usa a institucional + `ferramentas/convite3d/n3d.*`). |
 | `plano/` | Plano de Negócios (página + PDFs computador e celular + imagens). | `python3 ferramentas/plano/build.py` e depois `python3 ferramentas/plano/render.py` (Playwright). Produtos e preços do plano ficam na lista `PRD` do `build.py`. |
-| `portal/` | Portal do Distribuidor v1 (dados no aparelho). | v2 com login, CRM e métricas vai para o Supabase (`supabase/schema.sql`). |
+| `portal/` | Portal do Distribuidor v2, gamificado (missões diárias, XP, sequência, baú, conquistas, trilha de lições com quiz, compartilhar em 1 toque). Dados no aparelho (`localStorage` kp2); a busca da loja usa a função pública `loja` do Supabase. | Conteúdo do jogo em `portal/jogo.js` (missões, roteiros, lições, quizzes, conquistas). Aulas antigas em `portal/dados.js`. Preços vêm de `kaiabishop.com.br/data.js`. Biblioteca de peças em `portal/m/` + `m/pecas.json` (gerar com `fabrica/render.py --sem-link`). |
 | `ferramentas/audio/compose.py` | Gera a trilha original (`trilha.wav`), sem direitos de terceiros. | Rodar e converter para mp3. |
 | `regras-do-plano.md` | Fonte única dos números do plano. | Primeiro lugar a mudar. |
 
