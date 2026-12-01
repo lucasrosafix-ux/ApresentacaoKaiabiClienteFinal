@@ -1144,23 +1144,22 @@ btn.addEventListener('click',e=>{btn.disabled=true;
  <div class="nav" id="ngAv">K</div>
  <div class="from"><b id="ngNm">Alguém especial</b> te enviou</div>
  <h1>Um convite <span class="gold">para você</span></h1>
- <p class="sub">3 minutos que podem mudar os seus próximos meses.</p>
+ <p class="sub">2 minutos que podem mudar os seus próximos meses.</p>
  <button class="nplay" id="ngGo"><i><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i>Assistir agora</button>
  <div class="snd2">🔊 Ative o som. A página rola sozinha.</div>
 </div>
 <div id="ncap"><p></p></div>
 <div id="nsheet">
- <button class="nch" data-g="fam"><span class="e">🏡</span><span>Cuidar da minha família<small>saúde de quem eu amo, gastando menos</small></span></button>
- <button class="nch" data-g="renda"><span class="e">💸</span><span>Ter uma renda extra<small>sem largar o que eu já faço</small></span></button>
- <button class="nch" data-g="neg"><span class="e">🚀</span><span>Construir um negócio meu<small>algo grande, que cresce com o tempo</small></span></button>
+ <button class="nch" data-g="fam"><span class="e">🏡</span><span>Cuidar de mim e da minha família pagando menos<small>desconto todo mês, sem precisar vender</small></span></button>
+ <button class="nch" data-g="renda"><span class="e">💸</span><span>Cuidar de mim e também ter uma renda<small>produtos que eu uso, ganhos todo mês</small></span></button>
 </div>
 <button id="npill">▶ Continuar assistindo</button>
 <button id="nmute" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
 <div id="nbar"><a class="ngo" id="nGo" href="#">Quero entrar • 30% off</a><a class="nwa" id="nWa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></div>
 <div id="nexit" role="dialog" aria-modal="true"><div class="box">
  <button class="x" id="nxX" aria-label="Fechar">✕</button>
- <span class="tag">30% OFF na adesão</span>
- <h3>Espera! Esse desconto<br>ainda está valendo.</h3>
+ <span class="tag">Sem taxa para entrar</span>
+ <h3>Ficou com alguma<br>dúvida?</h3>
  <p>Deixe seu nome e WhatsApp e <b id="nxNm">quem te convidou</b> te explica tudo, sem compromisso.</p>
  <form id="nxF"><input name="n" placeholder="Seu nome" autocomplete="name" required><input name="w" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required><button class="sub" type="submit">Quero saber mais</button></form>
  <a class="skip" id="nxGo" href="#">Prefiro já fazer meu cadastro</a>
@@ -1194,21 +1193,20 @@ $$('#cta .go li b').forEach(b=>{if(/5 pessoas/.test(b.textContent))b.textContent
 
 /* roteiro */
 const T={
-v1:"Antes de começar... me conta: o que você mais quer para os próximos meses? Cuidar melhor da sua família, ter uma renda extra, ou construir um negócio seu? Toque na sua resposta.",
-v2a:"Cuidar da saúde de quem a gente ama custa caro... e todo mês o carrinho fica mais pesado. E se você pudesse cuidar de todos, pagando bem menos?",
-v2b:"O salário chega... e vai embora rápido. Um dinheiro a mais no fim do mês muda muita coisa. Ainda mais se for sem largar o que você já faz.",
-v2c:"Montar um negócio do zero exige estoque, ponto, funcionário... e muito risco. E se você pudesse começar algo seu, sem nada disso?",
-v3:"Foi para isso que nasceu a Kaiabí: levar saúde natural às famílias, e abrir um caminho de independência financeira para quem quiser crescer junto. São os melhores produtos naturais, que as pessoas usam, gostam... e voltam a comprar.",
-v4:"Quem te mandou esta apresentação já faz parte. Veja o que mudou para essa pessoa.",
-v5:"Funciona em três passos, no seu tempo. Você faz o cadastro e recebe seus produtos. Usa, e conta sua experiência. Depois, compartilha com quem você conhece... com alguém do seu lado te ensinando o caminho.",
-v6:"No plano Diretor, você recebe R$ 1.800 em produtos... e paga R$ 1.260. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, você continua comprando com até 50% de desconto. E o seu lucro começa na primeira venda.",
-v5f:"Funciona simples. Você faz o seu cadastro como cliente, recebe os seus produtos em casa, e passa a comprar com desconto todo mês. Sem obrigação de vender nada.",
-v6f:"No plano Starter, você recebe R$ 400 em produtos... e paga R$ 280. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, as suas recompras saem com até 40% de desconto. A família bem cuidada, gastando menos.",
-v6r:"No plano Empreendedor, você recebe R$ 800 em produtos... e paga R$ 560. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois, você compra com até 50% de desconto, revende com lucro, e ganha também sobre a sua equipe.",
-v7f:"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que a sua família usa em casa. E se um dia quiser ganhar indicando, é só mudar de plano.",
-v7:"Repare: você não paga uma taxa para entrar. O seu dinheiro vira produto, que você usa em casa, ou revende com lucro. E se preferir começar menor, existem planos de entrada.",
-v8:"Esta condição vale agora, e pode mudar a qualquer momento. Toque em quero entrar, e faça o seu cadastro. Ficou alguma dúvida? Fale com quem te convidou. Te esperamos na Kaiabí."};
-const KEY=/^(família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|400|280|800|560|30%|40%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
+n1:"Oi! Que bom que você abriu. Em dois minutos eu vou te mostrar como cuidar de você e de quem você ama gastando menos. E, se você quiser, como transformar isso numa renda. Me diz: o que você quer hoje?",
+f1:"Imagina abrir o armário e ver a rotina da família inteira em dia. Ômega, magnésio, cúrcuma... e nenhum aperto no bolso no fim do mês.",
+f2:"A Kaiabí é uma marca brasileira de produtos naturais: suplementos, minerais, cuidados com a pele e com a casa. Rótulo claro, e tudo chega na sua porta.",
+f3:"Como cliente cadastrado, você paga até 40% menos em tudo que recompra. É como levar cinco potes e pagar só três.",
+f4:"Você não paga taxa para entrar. Escolhe R$ 400 em produtos e paga só R$ 280. E não precisa vender nada.",
+dep:"Olha o que quem te convidou tem pra te dizer.",
+f6:"Toque no botão e fale comigo: o seu cadastro fica pronto em poucos minutos. E se um dia quiser ganhar com isso, o caminho já está aberto.",
+r1:"Imagina o celular vibrando: você recebeu um bônus. Todo mês. Uma conta paga sem aperto, uma viagem que sai do papel... e um dia, quem sabe, a sua renda principal.",
+r2:"Você ganha de dois jeitos. Comprando com até 50% de desconto e vendendo pelo preço da loja, até a metade de cada venda fica com você. E ganhando sobre tudo que a sua equipe compra para casa, todo mês, até a quinta geração.",
+r3:"No dia em que for aprovado, você recebe a sua loja no celular com o seu nome, convites prontos como este, fotos, vídeos e posts de cada produto. Sem estoque, sem montar site e sem precisar aparecer em vídeo.",
+r4:"Começa com as suas vendas. Depois, a sua equipe compra para casa, e você ganha junto. Quando ela cresce, o seu mês pode passar de quatro mil reais. É um exemplo, não uma promessa: depende do seu trabalho.",
+r5:"Você não paga taxa para entrar: o seu dinheiro vira produto. No Empreendedor, R$ 800 em produtos saem por R$ 560. No Diretor Pró, R$ 1.800 saem por R$ 1.260.",
+r7:"Quanto antes você começa, antes a sua equipe começa a crescer. Toque no botão e fale comigo: eu te ajudo a dar o primeiro passo hoje."};
+const KEY=/^(metade|bônus|equipe|taxa|cinco|três|quatro|mil|reais\.|zero|loja|família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|400|280|800|560|30%|40%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
 const SPOKEN={'R$':0,'1.800':20,'1.260':22,'400':17,'280':22,'800':16,'560':24,'30%':16,'40%':18,'50%':18};
 function phrases(txt){const words=txt.split(/\s+/);const out=[];let cur=[];
  words.forEach(w=>{cur.push(w);if(/[.?!:]$|\.\.\.$/.test(w)&&cur.length>=3||cur.length>=9){out.push(cur);cur=[]}});
@@ -1219,16 +1217,25 @@ const top=el=>el.getBoundingClientRect().top+scrollY;
 const E=id=>document.getElementById(id);
 const vh=()=>innerHeight;
 let goal=null;
-const SEG=[
- {a:'v1',from:()=>0,to:()=>E('hero').offsetHeight*.3,wait:true},
- {a:()=>({fam:'v2a',renda:'v2b',neg:'v2c'})[goal],from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
- {a:'v3',from:()=>top(E('proposito')),to:()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6},
- {a:'v4',from:()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:3.5},
- {a:()=>goal==='fam'?'v5f':'v5',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
- {a:()=>({fam:'v6f',renda:'v6r'})[goal]||'v6',from:()=>top(E('planos'))-vh()*.04,to:()=>top($('#planos .stackv'))-vh()*.2,bar:true},
- {a:()=>goal==='fam'?'v7f':'v7',from:()=>top($('#planos .stackv'))-vh()*.2,to:()=>Math.max(top($('#planos .stackv'))-vh()*.2,top(E('planos'))+E('planos').offsetHeight-vh())},
- {a:'v8',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}
-];
+const TEMV=!!(C.v&&/^https?:\/\//.test(C.v));
+/* v2 (01/12): duas portas, mesma narração do convite em Stories (voz da Inês, arquivos em convite/a) */
+const P1=()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6;
+const PF=[
+ {a:'f1',from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
+ {a:'f2',from:()=>top(E('proposito')),to:P1},
+ {a:'f3',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
+ {a:'f4',from:()=>top(E('planos'))-vh()*.04,to:()=>top($('#planos .stackv'))-vh()*.2,bar:true},
+ ...(TEMV?[{a:'dep',from:()=>top(E('prova'))-vh()*.1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:6}]:[]),
+ {a:'f6',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}];
+const PR=[
+ {a:'r1',from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
+ {a:'r2',from:()=>top(E('proposito')),to:P1},
+ {a:'r3',from:P1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2},
+ {a:'r4',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
+ {a:'r5',from:()=>top(E('planos'))-vh()*.04,to:()=>Math.max(top($('#planos .stackv'))-vh()*.2,top(E('planos'))+E('planos').offsetHeight-vh()),bar:true},
+ ...(TEMV?[{a:'dep',from:()=>top(E('prova'))-vh()*.1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:6}]:[]),
+ {a:'r7',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}];
+const SEG=[{a:'n1',from:()=>0,to:()=>E('hero').offsetHeight*.3,wait:true}];
 const val=x=>typeof x==='function'?x():x;
 const voice=$('#nvoice'),mus=$('#nmus');
 let idx=-1,cap=null,lastPi=-2,running=false,manual=false,muted=false,vol=0,advT=0,ended=false,cur=0;
@@ -1268,7 +1275,7 @@ $('#ngGo').addEventListener('click',()=>{
 $$('#nsheet .nch').forEach(b=>b.addEventListener('click',()=>{
  goal=b.dataset.g;$('#nsheet').classList.remove('on');document.body.classList.remove('choosing');
  try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
- $('#dImg').src='../i/d-'+goal+'.webp';$('#dKick').textContent={fam:'Quem cuida de uma família sabe',renda:'Quem vive de salário sabe',neg:'Quem já tentou empreender sabe'}[goal];
+ SEG.length=1;SEG.push(...(goal==='fam'?PF:PR));$('#dImg').src='https://kaiabishop.com.br/img/'+(goal==='fam'?'s-omega':'s-coq10')+'.webp';$('#dKick').textContent={fam:'Imagina',renda:'Imagina'}[goal];
  track('objetivo_'+goal);setTimeout(()=>play(1),500);
 }));
 /* rolagem manual pausa a narração */
@@ -1286,7 +1293,7 @@ addEventListener('popstate',()=>{if(!shown&&(running||ended)){openExit();history
 document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<8&&idx>=1)openExit()});
 $('#nxX').addEventListener('click',closeExit);
 $('#nxF').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const n=String(f.get('n')).trim(),w=String(f.get('w')).trim();track('lead');
- const u=waMsg(`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero saber mais sobre os 30% de desconto na adesão.`);location.href=u||CAD});
+ const u=waMsg(`Oi, ${first}! Sou ${n} (${w}). Assisti à apresentação da Kaiabí e quero saber mais sobre a Kaiabí.`);location.href=u||CAD});
 const MED=(()=>{const U='https://arkyikyfhuiddpfhvbzf.supabase.co/rest/v1/rpc/registrar',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFya3lpa3lmaHVpZGRwZmh2YnpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzgyMTEsImV4cCI6MjExMTQ1NDIxMX0.V-rJrAba3eH-lE6eLK3iTJBnxzQQbHXF6dY5LDkF1BQ';
  const ON=/(^|\.)kaiabishop\.com\.br$/.test(location.hostname);let vid='';try{vid=localStorage.getItem('k_vid')||'';if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^A-Za-z0-9]/g,'').slice(0,32);localStorage.setItem('k_vid',vid)}}catch(e){vid='tmp'+Math.random().toString(36).slice(2,14)}
  let q=[],tm=0;const flush=()=>{if(!q.length||!ON||!login){q=[];return}const body=JSON.stringify({app:'convite',vid,dist:login,e:q.splice(0,25)});fetch(U,{method:'POST',keepalive:true,headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body}).catch(()=>{});if(q.length)flush()};
@@ -1295,7 +1302,7 @@ const MED=(()=>{const U='https://arkyikyfhuiddpfhvbzf.supabase.co/rest/v1/rpc/re
 function track(ev){try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'kaiabi_convite3d',step:ev,login})}catch(_){}
  try{const V={v:'3d'};let m;if(ev==='inicio')MED.ev('cena',{n:1,...(V||{})});else if((m=/^objetivo_(\w+)/.exec(ev)))MED.ev('objetivo',{g:m[1],...(V||{})});else if((m=/^cena_(\d+)/.exec(ev)))MED.ev('cena',{n:+m[1],...(V||{})});else if(['cadastro','lead','fim','whatsapp'].includes(ev))MED.ev(ev,V)}catch(_){}}
 try{MED.ev('abriu',{v:'3d'})}catch(_){}
-window.__n={play:i=>{running=true;document.body.classList.remove('locked');$('#ng').classList.add('off');play(i)},seek:f=>{voice.currentTime=(voice.duration||10)*f},pick:g=>$('#nsheet .nch[data-g='+g+']').click()};
+window.__n={play:i=>{running=true;document.body.classList.remove('locked');$('#ng').classList.add('off');play(i)},seek:f=>{voice.currentTime=(voice.duration||10)*f},pick:g=>$('#nsheet .nch[data-g='+(g==='neg'?'renda':g)+']').click()};
 frame();
 })();
 </script>
