@@ -428,6 +428,7 @@ footer p{max-width:90ch}
 .pset.four .pot:nth-child(3){left:63%;--ph:min(38svh,340px);z-index:3}
 .pset.four .pot:nth-child(4){left:84%;--ph:min(34svh,300px);z-index:2}
 .pset.four .pot.wide img{height:calc(var(--ph)*.62)}
+.pset.four.nat .pot:nth-child(2){left:27%}.pset.four.nat .pot:nth-child(1){left:41%}
 .pset.four .pot.wide:nth-child(n+2) img{height:calc(var(--ph)*.5)}
 @media(max-width:820px){.pset.four{scale:1}.pset.four .pot:nth-child(1){left:42%;--ph:min(30svh,260px)}.pset.four .pot:nth-child(2){left:16%;--ph:min(24svh,210px)}.pset.four .pot:nth-child(3){left:66%;--ph:min(24svh,210px)}.pset.four .pot:nth-child(4){left:87%;--ph:min(21svh,180px)}}
 .pctrl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
@@ -998,7 +999,7 @@ const GN={sono:'Sono',foco:'Foco',detox:'Leveza',articulacoes:'Articulações',i
 const brl2=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const img=(k,lazy)=>`<img src="../../apresentacao/p/p-${k}.webp" alt="${PR[k][0]}" ${lazy?'loading="lazy"':''} decoding="async">`;
 const pstage=document.getElementById('pstage'),pinfo=document.getElementById('pinfo'),chips=document.getElementById('chips');
-pstage.insertAdjacentHTML('beforeend',OBJ.map((o,i)=>`<div class="pset${o.p.length>3?' four':''}" data-i="${i}">${o.p.map(k=>`<div class="pot${PR[k][3]?' wide':''}">${img(k,i>0)}</div>`).join('')}</div>`).join(''));
+pstage.insertAdjacentHTML('beforeend',OBJ.map((o,i)=>`<div class="pset${o.p.length>3?' four':''}${o.p.includes('micrantha')?' nat':''}" data-i="${i}">${o.p.map(k=>`<div class="pot${PR[k][3]?' wide':''}">${img(k,i>0)}</div>`).join('')}</div>`).join(''));
 const psets=[...pstage.querySelectorAll('.pset')];
 chips.innerHTML=OBJ.map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===0}">${o.n}</button>`).join('');
 document.getElementById('shelf').innerHTML=Object.keys(PR).map(k=>`<article class="card"><div class="im">${img(k,true)}</div><span class="tg">${OT[k]||''}</span><b>${PR[k][0]}</b><div class="pp"><span>${brl2(PR[k][1])}</span><span>lucro ${brl2(PR[k][1]/2)}</span></div></article>`).join('');
