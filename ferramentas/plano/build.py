@@ -81,7 +81,7 @@ def build(fmt):
       <h2>Produtos que a sua família usa primeiro. <em>E indica com orgulho.</em></h2>
       <p class="lead sm">Os melhores produtos naturais para a rotina da casa: sono, foco, imunidade, articulações, energia, leveza, pele e cabelo. Você compra com até 50% de desconto e revende pelo preço de tabela.</p>
       <div class="pgrid">{pc}</div>
-      <p class="fn">Preços de tabela. Lucro calculado com 50% de desconto (Empreendedor e Diretor). Suplementos alimentares não são medicamentos.</p>
+      <p class="fn">Preços de tabela. Lucro calculado com 50% de desconto (Empreendedor e Diretor Pró). Suplementos alimentares não são medicamentos.</p>
     ''', 4))
     # 5 COMO FUNCIONA
     P.append(page('', f'''
@@ -98,8 +98,8 @@ def build(fmt):
     # 6 NOVE FORMAS
     MOV = [
         ('Vender', 'Seu primeiro ganho: já na primeira venda', [('Lucro sobre vendas', '40% a 50%', 'Compre com desconto e revenda pelo preço de tabela.'), ('Link de loja', '25%', 'Sobre as compras do cliente final no seu link.'), ('Cliente VIP', '25%', 'Sobre o valor líquido das compras dos VIP que você indicou.')]),
-        ('Indicar', 'Empreendedor e Diretor', [('Bônus de ativação', 'R$ 8', 'Por pessoa ativa na sua rede, até a 5ª geração.'), ('Início rápido', 'até 45,4%', 'Soma das 5 gerações do Diretor sobre a pontuação da equipe.'), ('Venda de kit', '27%', 'Sobre o kit de adesão de quem você indica.')]),
-        ('Liderar', 'Empreendedor e Diretor', [('Plano de carreira', '5% a 20%', 'Sobre o volume da sua rede, por diferença.'), ('Liderança Elite', '3%, 2%, 1%', 'Sobre os Elites que você forma, em 3 gerações.'), ('Continental', '5% global', 'Fatia da pontuação global em brindes ao topo.')]),
+        ('Indicar', 'Empreendedor e Diretor Pró', [('Bônus de ativação', 'R$ 8', 'Por pessoa ativa na sua rede, até a 5ª geração.'), ('Início rápido', 'até 45,4%', 'Soma das 5 gerações do Diretor Pró sobre a pontuação da equipe.'), ('Venda de kit', '27%', 'Sobre o kit de adesão de quem você indica.')]),
+        ('Liderar', 'Empreendedor e Diretor Pró', [('Plano de carreira', '5% a 20%', 'Sobre o volume da sua rede, por diferença.'), ('Liderança Elite', '3%, 2%, 1%', 'Sobre os Elites que você forma, em 3 gerações.'), ('Continental', '5% global', 'Fatia da pontuação global em brindes ao topo.')]),
     ]
     k = 0; cols = ''
     for t, sub, items in MOV:
@@ -126,9 +126,9 @@ def build(fmt):
         <table class="tb"><thead><tr><th>Geração</th><th>Ativação por pessoa ativa</th><th>Início rápido Diretor Pró+</th><th>Início rápido Empreendedor</th></tr></thead>
         <tbody>{rows}<tr class="tot"><td>Total</td><td>até a 5ª</td><td>45,4%</td><td>22%</td></tr></tbody></table>
         <div class="notes">
-          <div class="rule"><b>Ativação do mês</b><p>Os primeiros R$ 100 em produtos do mês ativam a pessoa, em preço cheio. Acima disso vale o desconto (50% no Empreendedor e no Diretor, 40% no Starter).</p></div>
+          <div class="rule"><b>Ativação do mês</b><p>Os primeiros R$ 100 em produtos do mês ativam a pessoa, em preço cheio. Acima disso vale o desconto (50% no Empreendedor e no Diretor Pró, 40% no Starter).</p></div>
           <div class="rule"><b>Pontos</b><p>Cada R$ 3 pagos geram 1 ponto, e cada ponto vale R$ 1. Quem compra R$ 200 paga R$ 150 e gera 50 pontos.</p></div>
-          <div class="rule"><b>Venda de kit</b><p>27% sobre o kit de quem você indica: R$ 340 no Diretor, R$ 151 no Empreendedor e R$ 76 no Starter.</p></div>
+          <div class="rule"><b>Venda de kit</b><p>27% sobre o kit de quem você indica: R$ 340 no Diretor Pró, R$ 151 no Empreendedor e R$ 76 no Starter.</p></div>
         </div>
       </div>
     ''', 7))
@@ -206,7 +206,7 @@ def build(fmt):
         <span>O que você compra é produto que você e a sua família usam.</span>
       </div>
       <ol class="go">
-        <li><b>Escolha seu plano</b><span>Starter, Empreendedor ou Diretor, com 30% de desconto na adesão.</span></li>
+        <li><b>Escolha seu plano</b><span>Starter, Empreendedor ou Diretor Pró, com 30% de desconto na adesão.</span></li>
         <li><b>Ative seu link de loja</b><span>O cliente compra por ele e recebe direto em casa.</span></li>
         <li><b>Convide as suas 5 pessoas</b><span>Gente que você quer ver bem: da sua casa, do trabalho, da amizade.</span></li>
       </ol>

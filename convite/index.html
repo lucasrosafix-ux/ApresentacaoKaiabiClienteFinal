@@ -272,7 +272,7 @@ h2{font-size:clamp(28px,8.4vw,38px);font-weight:800}
     <!-- 6 oferta -->
     <section class="sc" id="s6">
       <div class="offer">
-        <div class="eyebrow rv" data-at="0" id="s6eye">Plano Diretor</div>
+        <div class="eyebrow rv" data-at="0" id="s6eye">Plano Diretor Pró</div>
         <div class="recv rv" data-at=".02">Você recebe em produtos</div>
         <div class="big rv" data-at=".02"><span class="strike" id="strk"><small>R$</small><span id="cnt">0</span></span></div>
         <div class="rv" data-at=".2"><div class="paybox"><div class="l">e paga<br>só</div><div class="p" id="s6pay">R$ 1.260</div><div class="badge">-30%</div></div></div>
@@ -418,7 +418,7 @@ neg:"Montar um negócio do zero exige estoque, ponto, funcionário... e muito ri
 3:"Foi para isso que nasceu a Kaiabí: levar saúde natural às famílias, e abrir um caminho de independência financeira para quem quiser crescer junto. São os melhores produtos naturais, que as pessoas usam, gostam... e voltam a comprar.",
 4:"Quem te mandou esta apresentação já faz parte. Veja o que mudou para essa pessoa.",
 5:"Funciona em três passos, no seu tempo. Você faz o cadastro e recebe seus produtos. Usa, e conta sua experiência. Depois, compartilha com quem você conhece... com alguém do seu lado te ensinando o caminho.",
-6:"No plano Diretor, você recebe R$ 1.800 em produtos... e paga R$ 1.260. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, você continua comprando com até 50% de desconto. E o seu lucro começa na primeira venda.",
+6:"No plano Diretor Pró, você recebe R$ 1.800 em produtos... e paga R$ 1.260. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, você continua comprando com até 50% de desconto. E o seu lucro começa na primeira venda.",
 "5f":"Funciona simples. Você faz o seu cadastro como cliente, recebe os seus produtos em casa, e passa a comprar com desconto todo mês. Sem obrigação de vender nada.",
 "6f":"No plano Starter, você recebe R$ 400 em produtos... e paga R$ 280. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois disso, as suas recompras saem com até 40% de desconto. A família bem cuidada, gastando menos.",
 "6r":"No plano Empreendedor, você recebe R$ 800 em produtos... e paga R$ 560. Porque a adesão está com 30% de desconto, já aplicado no cadastro. Depois, você compra com até 50% de desconto, revende com lucro, e ganha também sobre a sua equipe.",
@@ -443,8 +443,8 @@ const OF={
   wa:'Assisti à apresentação da Kaiabí e quero ser cliente cadastrado (plano Starter) para comprar com desconto.',go:'Quero ser cliente<small>R$ 400 em produtos por R$ 280</small>'},
  renda:{eye:'Plano Empreendedor',tgt:800,pay:'R$ 560',t1:'Até 50% de desconto nas suas compras',t2:'Lucro na revenda e ganhos sobre a sua equipe',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. Ganhos sobre a equipe até a 3ª geração. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.',pill:'✨ Existem planos de entrada menores',
   wa:'Assisti à apresentação da Kaiabí e quero entender o plano Empreendedor para ter uma renda extra.',go:'Quero entrar<small>R$ 800 em produtos por R$ 560</small>'},
- neg:{eye:'Plano Diretor',tgt:1800,pay:'R$ 1.260',t1:'Até 50% de desconto nas suas compras',t2:'Lucro desde a primeira venda',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.',pill:'✨ Existem planos de entrada menores',
-  wa:'Assisti à apresentação da Kaiabí e quero entender o plano Diretor para montar o meu negócio.',go:'Quero entrar<small>com 30% de desconto na adesão</small>'}};
+ neg:{eye:'Plano Diretor Pró',tgt:1800,pay:'R$ 1.260',t1:'Até 50% de desconto nas suas compras',t2:'Lucro desde a primeira venda',fine:'Desconto de 30% na adesão aplicado automaticamente no cadastro. Condição atual, pode mudar a qualquer momento. Resultados dependem da dedicação de cada um.',pill:'✨ Existem planos de entrada menores',
+  wa:'Assisti à apresentação da Kaiabí e quero entender o plano Diretor Pró para montar o meu negócio.',go:'Quero entrar<small>com 30% de desconto na adesão</small>'}};
 const H5=$('#s5h').innerHTML,ST5=$('#s5steps').innerHTML;
 function applyGoal(){const o=OF[goal]||OF.neg;
   $('#s6eye').textContent=o.eye;$('#s6pay').textContent=o.pay;$('#s6t1').textContent=o.t1;$('#s6t2').textContent=o.t2;$('#s6fine').textContent=o.fine;$('#s7pill').textContent=o.pill;
