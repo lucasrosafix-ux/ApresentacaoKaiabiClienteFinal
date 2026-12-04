@@ -89,7 +89,7 @@ function frame(){requestAnimationFrame(frame);
  const d=voice.duration||0,t=voice.currentTime||0;const p=d?Math.min(1,Math.max(0,(t-.15)/(d-.4))):0;
  renderCap(d?p:-1);
  const s=SEG[idx];
- if(s.wait&&p>.42&&!goal){$('#nsheet').classList.add('on');document.body.classList.add('choosing')}
+ if(s.wait&&p>.42&&!goal&&!sheetAt)abreEscolha();
  if(!manual){const ft=s.from(),tt=s.to();const target=ft+(tt-ft)*ease(voice.ended?1:p);const y=scrollY;const ny=y+(target-y)*.075;if(Math.abs(target-y)>.6){programmatic=true;scrollTo(0,ny)}}
  if(idx===1){const dor=E('dor');const r=dor.getBoundingClientRect();const dp=Math.min(1,Math.max(0,-r.top/(r.height-vh())));dor.style.setProperty('--dp',dp);dor.style.setProperty('--eo',Math.min(1,Math.max(0,(p-.68)/.15)))}
  const target2=muted?0:(voice.paused||voice.ended?(SEG[idx].end?.4:.3):.12);vol+=(target2-vol)*.05;mus.volume=Math.max(0,Math.min(1,vol));
@@ -103,12 +103,19 @@ $('#ngGo').addEventListener('click',()=>{
  try{const v=E('vid');v&&v.play()}catch(_){}
  scrollTo(0,0);running=true;history.pushState({k:1},'');track('inicio');play(0);
 });
-/* escolha */
-$$('#nsheet .nch').forEach(b=>b.addEventListener('click',()=>{
+/* escolha: só vale toque que COMEÇOU depois que as opções apareceram (evita escolher sozinho) */
+let sheetAt=0,chamaT=0,armado=null;
+function abreEscolha(){sheetAt=performance.now();$('#nsheet').classList.add('on');document.body.classList.add('choosing');
+ chamaT=setTimeout(()=>{if(!goal)$('#nsheet').classList.add('chama')},7000)}
+$$('#nsheet .nch').forEach(b=>b.addEventListener('pointerdown',()=>{armado=(sheetAt&&performance.now()-sheetAt>650)?b:null}));
+$$('#nsheet .nch').forEach(b=>b.addEventListener('click',e=>{
+ if(goal||!sheetAt)return;
+ if(e.detail!==0&&armado!==b)return;armado=null;
+ clearTimeout(chamaT);$('#nsheet').classList.remove('chama');
  goal=b.dataset.g;$('#nsheet').classList.remove('on');document.body.classList.remove('choosing');
  try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
  SEG.length=1;SEG.push(...(goal==='fam'?PF:PR));$('#dImg').src='https://kaiabishop.com.br/img/'+(goal==='fam'?'s-omega':'s-coq10')+'.webp';$('#dKick').textContent={fam:'Imagina',renda:'Imagina'}[goal];
- track('objetivo_'+goal);setTimeout(()=>play(1),500);
+ track('objetivo_'+goal);try{window.posthog&&posthog.capture('convite_escolha',{porta:goal==='fam'?'desconto':'renda',versao:'3d'})}catch(_){}setTimeout(()=>play(1),500);
 }));
 /* rolagem manual pausa a narração */
 function pauseUser(){if(!running||manual)return;manual=true;voice.pause();clearTimeout(advT);$('#npill').classList.add('on')}
@@ -134,6 +141,6 @@ const MED=(()=>{const U='https://arkyikyfhuiddpfhvbzf.supabase.co/rest/v1/rpc/re
 function track(ev){try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'kaiabi_convite3d',step:ev,login})}catch(_){}
  try{const V={v:'3d'};let m;if(ev==='inicio')MED.ev('cena',{n:1,...(V||{})});else if((m=/^objetivo_(\w+)/.exec(ev)))MED.ev('objetivo',{g:m[1],...(V||{})});else if((m=/^cena_(\d+)/.exec(ev)))MED.ev('cena',{n:+m[1],...(V||{})});else if(['cadastro','lead','fim','whatsapp'].includes(ev))MED.ev(ev,V)}catch(_){}}
 try{MED.ev('abriu',{v:'3d'})}catch(_){}
-window.__n={play:i=>{running=true;document.body.classList.remove('locked');$('#ng').classList.add('off');play(i)},seek:f=>{voice.currentTime=(voice.duration||10)*f},pick:g=>$('#nsheet .nch[data-g='+(g==='neg'?'renda':g)+']').click()};
+window.__n={play:i=>{running=true;document.body.classList.remove('locked');$('#ng').classList.add('off');play(i)},seek:f=>{voice.currentTime=(voice.duration||10)*f},pick:g=>{if(!sheetAt)sheetAt=1;$('#nsheet .nch[data-g='+(g==='neg'?'renda':g)+']').click()}};
 frame();
 })();

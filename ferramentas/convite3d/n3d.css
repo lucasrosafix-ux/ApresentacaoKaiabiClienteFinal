@@ -37,7 +37,10 @@ body.locked{overflow:hidden}
 #nsheet .nch{width:100%;max-width:440px;display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:20px;background:rgba(42,18,41,.72);backdrop-filter:blur(16px);border:1px solid rgba(214,198,145,.35);color:#fff;font:inherit;font-weight:800;font-size:18px;text-align:left;cursor:pointer}
 #nsheet .nch small{display:block;font-weight:500;font-size:13px;color:rgba(255,255,255,.7)}
 #nsheet .nch .e{font-size:26px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(214,198,145,.18);flex:none}
-#nsheet.on .nch{animation:nudge 2.4s ease-in-out infinite}
+#nsheet.chama .nch{animation:pulsa 1.6s ease-in-out infinite;border-color:rgba(214,198,145,.9)}
+#nsheet .nhint{margin:0;justify-self:center;white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(214,198,145,.95);color:#2a1229;font-weight:800;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+#nsheet.chama .nhint{opacity:1;transform:none}
+@keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(214,198,145,.55)}50%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(214,198,145,0)}}
 #nsheet .nch:nth-child(2){animation-delay:.25s!important}#nsheet .nch:nth-child(3){animation-delay:.5s!important}
 @keyframes nudge{0%,80%,100%{transform:none}88%{transform:translateX(6px)}94%{transform:translateX(-3px)}}
 body.choosing #ncap{bottom:calc(env(safe-area-inset-bottom) + 260px)}
@@ -65,4 +68,4 @@ body.barOn #npill{bottom:calc(env(safe-area-inset-bottom) + 96px)}
 #nexit .sub{width:100%;padding:17px;border:0;border-radius:18px;background:linear-gradient(135deg,#f1e4b0,#d6c691);color:#2a1229;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
 #nexit .skip{display:block;margin-top:12px;color:rgba(255,255,255,.75);font-size:13.5px}
 #nexit .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
-@media(prefers-reduced-motion:reduce){#nsheet .nch,#nbar .ngo,#plant.pulse{animation:none}}
+@media(prefers-reduced-motion:reduce){#nsheet.chama .nch,#nbar .ngo,#plant.pulse{animation:none}}
