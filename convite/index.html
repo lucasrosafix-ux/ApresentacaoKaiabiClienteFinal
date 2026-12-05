@@ -467,7 +467,7 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 if(!C||/criar/.test(location.hash)){initMaker();return}
 
-const name=(C.n||'').trim()||'Seu convite', first=name.split(/\s+/)[0], ini=(name.match(/\b\p{L}/gu)||['K']).slice(0,2).join('').toUpperCase();
+const name=(C.n||'').trim()||'Seu convite', first=(C.a||'').trim()||name.split(/\s+/)[0], ini=(name.match(/\b\p{L}/gu)||['K']).slice(0,2).join('').toUpperCase();
 const login=normLogin(C.l), wa=normWa(C.w);
 const CAD='https://kaiabi.com/cadastro/'+encodeURIComponent(login);
 $$('.av').forEach(a=>a.textContent=ini);

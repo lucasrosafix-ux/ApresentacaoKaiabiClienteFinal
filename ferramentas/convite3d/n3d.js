@@ -6,7 +6,7 @@ const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^/?#\s]+
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C=null;const mh=location.hash.match(/c=([\w-]+)/);if(mh){try{C=b64d(mh[1])}catch(e){}}
 if(!C){location.replace('../');return}
-const name=(C.n||'').trim()||'Kaiabí',first=name.split(/\s+/)[0],ini=(name.match(/\b\p{L}/gu)||['K']).slice(0,2).join('').toUpperCase();
+const name=(C.n||'').trim()||'Kaiabí',first=(C.a||'').trim()||name.split(/\s+/)[0],ini=(name.match(/\b\p{L}/gu)||['K']).slice(0,2).join('').toUpperCase();
 const login=normLogin(C.l),wa=normWa(C.w),CAD='https://kaiabi.com/cadastro/'+encodeURIComponent(login);
 const waMsg=t=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(t)}`:null;
 $('#ngAv').textContent=ini;$('#pAv').textContent=ini;$('#ngNm').textContent=name;$('#nxNm').textContent=first;$('#pBy').textContent='— '+name;
