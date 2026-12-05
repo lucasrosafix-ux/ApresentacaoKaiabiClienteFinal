@@ -461,7 +461,7 @@ fetch('i/logo.svg').then(r=>r.text()).then(t=>{const inner=t.replace(/^[\s\S]*?<
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const normWa=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d};
-const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^/?#\s]+)/i);if(m)s=m[1];return s.replace(/[^\w.\-@$]/g,'')};
+const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^?]+)/i);if(m)s=m[1];try{s=decodeURIComponent(s)}catch(e){}return s.replace(/[\u0000-\u001f\/\\?<>"'`]/g,'').replace(/\s+/g,' ').trim()};
 let C=null;
 const mh=location.hash.match(/c=([\w-]+)/);
 if(mh){try{C=b64d(mh[1])}catch(e){C=null}}
@@ -691,7 +691,7 @@ function initMaker(){
   fetch('i/logo.svg').then(r=>r.text()).then(t=>{const inner=t.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');document.querySelectorAll('svg.logo').forEach(s=>s.innerHTML=inner)}).catch(()=>{});
   const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const normWa=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d};
-  const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^/?#\s]+)/i);if(m)s=m[1];return s.replace(/[^\w.\-@$]/g,'')};
+  const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^?]+)/i);if(m)s=m[1];try{s=decodeURIComponent(s)}catch(e){}return s.replace(/[\u0000-\u001f\/\\?<>"'`]/g,'').replace(/\s+/g,' ').trim()};
   $('#mkForm').addEventListener('submit',e=>{
     e.preventDefault();const f=new FormData(e.target);
     const o={n:String(f.get('n')).trim(),l:normLogin(f.get('l')),w:normWa(f.get('w'))};

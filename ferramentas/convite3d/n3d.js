@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const normWa=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d};
-const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^/?#\s]+)/i);if(m)s=m[1];return s.replace(/[^\w.\-@$]/g,'')};
+const normLogin=s=>{s=String(s||'').trim();const m=s.match(/cadastro\/([^?]+)/i);if(m)s=m[1];try{s=decodeURIComponent(s)}catch(e){}return s.replace(/[\u0000-\u001f\/\\?<>"'`]/g,'').replace(/\s+/g,' ').trim()};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C=null;const mh=location.hash.match(/c=([\w-]+)/);if(mh){try{C=b64d(mh[1])}catch(e){}}
 if(!C){location.replace('../');return}
