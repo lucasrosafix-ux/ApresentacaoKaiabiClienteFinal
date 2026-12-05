@@ -12,7 +12,6 @@ const waMsg=t=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(t)}`:null;
 $('#ngAv').textContent=ini;$('#pAv').textContent=ini;$('#ngNm').textContent=name;$('#nxNm').textContent=first;$('#pBy').textContent='— '+name;
 if(C.f&&C.f.trim())$('#pFrase').textContent=C.f.trim();
 if(C.v&&/^https?:\/\//.test(C.v)){const v=$('#pVid');v.href=C.v;v.hidden=false;v.textContent='▶ Assistir o depoimento de '+first;v.addEventListener('click',()=>pauseUser())}
-const pots=$('#pPots');['calmais','omega','curcu','magseven','protector'].forEach(p=>{const im=new Image();im.src='../../apresentacao/p/p-'+p+'.webp';im.alt='';pots.appendChild(im)});
 const goCad=e=>{e&&e.preventDefault();track('cadastro');try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(_){};location.href=CAD};
 $('#nGo').href=CAD;$('#nGo').addEventListener('click',goCad);$('#nxGo').addEventListener('click',goCad);
 const wh=waMsg(`Oi, ${first}! Assisti à apresentação da Kaiabí e fiquei com uma dúvida.`);if(wh)$('#nWa').href=wh;else $('#nWa').style.display='none';$('#nWa').addEventListener('click',()=>track('whatsapp'));
@@ -38,65 +37,50 @@ r3:"No dia em que for aprovado, você recebe a sua loja no celular com o seu nom
 r4:"Começa com as suas vendas. Depois, a sua equipe compra para casa, e você ganha junto. Quando ela cresce, o seu mês pode passar de quatro mil reais. É um exemplo, não uma promessa: depende do seu trabalho.",
 r5:"Você não paga taxa para entrar: o seu dinheiro vira produto. No Empreendedor, R$ 800 em produtos saem por R$ 560. No Diretor Pró, R$ 1.800 saem por R$ 1.260.",
 r7:"Quanto antes você começa, antes a sua equipe começa a crescer. Toque no botão e fale comigo: eu te ajudo a dar o primeiro passo hoje."};
-const KEY=/^(metade|bônus|equipe|taxa|cinco|três|quatro|mil|reais\.|zero|loja|família|renda|extra|negócio|Kaiabí:?|Kaiabí\.|saúde|natural|independência|financeira|três|tempo|1\.800|1\.260|400|280|800|560|30%|40%|50%|lucro|produto|agora|entrar|todos|menos\?|disso\?|faz\.)/i;
-const SPOKEN={'R$':0,'1.800':20,'1.260':22,'400':17,'280':22,'800':16,'560':24,'30%':16,'40%':18,'50%':18};
-function phrases(txt){const words=txt.split(/\s+/);const out=[];let cur=[];
- words.forEach(w=>{cur.push(w);if(/[.?!:]$|\.\.\.$/.test(w)&&cur.length>=3||cur.length>=9){out.push(cur);cur=[]}});
- if(cur.length){if(cur.length<=2&&out.length)out[out.length-1].push(...cur);else out.push(cur)}
- let tot=0;const ws=[];out.forEach((ph,pi)=>ph.forEach(w=>{const wt=SPOKEN[w]!=null?SPOKEN[w]:w.replace(/[^\p{L}\d]/gu,'').length+1.2;const pause=/\.\.\.$/.test(w)?7:/[.?!]$/.test(w)?4.5:/[,:]$/.test(w)?2.2:0;ws.push({w,pi,start:tot});tot+=wt;ws[ws.length-1].end=tot;tot+=pause}));
- ws.forEach(x=>{x.s=x.start/tot});return{out,ws}}
-const top=el=>el.getBoundingClientRect().top+scrollY;
+/* v3 (05/12): uma cena (seção) por fala. A página desliza suave até a cena e os elementos aparecem no ritmo da fala (data-at). Sem legenda. */
 const E=id=>document.getElementById(id);
 const vh=()=>innerHeight;
+const top=el=>el.getBoundingClientRect().top+scrollY;
 let goal=null;
-const TEMV=!!(C.v&&/^https?:\/\//.test(C.v));
-/* v2 (01/12): duas portas, mesma narração do convite em Stories (voz da Inês, arquivos em convite/a) */
-const P1=()=>top(E('produtos'))+(E('produtos').offsetHeight-vh())*.6;
-const PF=[
- {a:'f1',from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
- {a:'f2',from:()=>top(E('proposito')),to:P1},
- {a:'f3',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
- {a:'f4',from:()=>top(E('planos'))-vh()*.04,to:()=>top($('#planos .stackv'))-vh()*.2,bar:true},
- ...(TEMV?[{a:'dep',from:()=>top(E('prova'))-vh()*.1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:6}]:[]),
- {a:'f6',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}];
-const PR=[
- {a:'r1',from:()=>top(E('dor')),to:()=>top(E('dor'))+E('dor').offsetHeight-vh()},
- {a:'r2',from:()=>top(E('proposito')),to:P1},
- {a:'r3',from:P1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2},
- {a:'r4',from:()=>top(E('como'))-vh()*.05,to:()=>Math.max(top(E('como'))-vh()*.05,top(E('como'))+E('como').offsetHeight-vh()*.85)},
- {a:'r5',from:()=>top(E('planos'))-vh()*.04,to:()=>Math.max(top($('#planos .stackv'))-vh()*.2,top(E('planos'))+E('planos').offsetHeight-vh()),bar:true},
- ...(TEMV?[{a:'dep',from:()=>top(E('prova'))-vh()*.1,to:()=>top(E('prova'))+E('prova').offsetHeight/2-vh()/2,hold:6}]:[]),
- {a:'r7',from:()=>top(E('cta')),to:()=>top(E('cta'))+E('cta').offsetHeight-vh(),end:true}];
-const SEG=[{a:'n1',from:()=>0,to:()=>E('hero').offsetHeight*.3,wait:true}];
-const val=x=>typeof x==='function'?x():x;
+const TEMV=!!(C.v&&/^https?:\/\//.test(C.v));if(TEMV)document.body.classList.add('temv');
+const slugP=(location.pathname.match(/^\/([a-z0-9-]{3,30})\/(?:3d|convite)/)||[])[1];const slugC=(slugP&&slugP!=='convite'?slugP:'')||(C.s||'').trim();if(slugC)E('xSlug').textContent=slugC;else E('xSlug').textContent=first.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')||'sua-loja';
+E('xLoja').textContent='Loja '+(C.a||first);
+const PF=[{a:'f1',sec:'dor'},{a:'f2',sec:'xmarca'},{a:'f3',sec:'xdesc'},{a:'f4',sec:'xoferta',bar:true},...(TEMV?[{a:'dep',sec:'prova',hold:6}]:[]),{a:'f6',sec:'cta',end:true}];
+const PR=[{a:'r1',sec:'dor'},{a:'r2',sec:'xdois'},{a:'r3',sec:'xkit'},{a:'r4',sec:'xescada'},{a:'r5',sec:'xplanos',bar:true},...(TEMV?[{a:'dep',sec:'prova',hold:6}]:[]),{a:'r7',sec:'cta',end:true}];
+const SEG=[{a:'n1',sec:'hero',wait:true}];
 const voice=$('#nvoice'),mus=$('#nmus');
-let idx=-1,cap=null,lastPi=-2,running=false,manual=false,muted=false,vol=0,advT=0,ended=false,cur=0;
+let idx=-1,running=false,manual=false,muted=false,vol=0,advT=0,ended=false;
 document.body.classList.add('locked');
+/* deslocamento suave: animação com duração fixa (sem "pulo" no fim de uma cena) */
+let tw=null;
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function vaiPara(y,ms){const y0=scrollY;y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-vh()));if(Math.abs(y-y0)<2){tw=null;return}tw={y0,y,t0:performance.now(),ms:ms||Math.min(1800,Math.max(900,Math.abs(y-y0)*.6))}}
+function alvoDe(s,p){const el=E(s.sec);if(!el)return scrollY;const t=top(el),h=el.offsetHeight;if(s.sec==='hero')return 0;
+ if(h>vh()*1.1)return t+(h-vh())*p; /* cena mais alta que a tela: desce devagar junto com a fala */
+ return t+(h-vh())/2}
 function play(i){
- clearTimeout(advT);idx=i;lastPi=-2;const s=SEG[i];const k=val(s.a);if(i>0)track('cena_'+(i+1));
- cap=phrases(T[k]);voice.src='../a/'+k+'.mp3';voice.currentTime=0;voice.play().catch(()=>{});
+ clearTimeout(advT);idx=i;const s=SEG[i];if(i>0)track('cena_'+(i+1));
+ voice.src='../a/'+s.a+'.mp3';voice.currentTime=0;voice.play().catch(()=>{});
+ const el=E(s.sec);if(el){$$('#'+s.sec+' .rv').forEach(r=>r.classList.remove('on'));if(!manual)vaiPara(alvoDe(s,0))}
  if(s.bar){document.body.classList.add('barOn');$('#nbar').classList.add('on')}
  if(s.end){track('fim');$('#plant')?.classList.add('pulse');setTimeout(()=>{idle=setTimeout(openExit,25000)},1000)}
- const n=SEG[i+1];if(n&&typeof n.a==='string'){const a=new Audio();a.preload='auto';a.src='../a/'+n.a+'.mp3'}
+ const n=SEG[i+1];if(n){const a=new Audio();a.preload='auto';a.src='../a/'+n.a+'.mp3'}
 }
 let idle=0;
-function renderCap(p){if(!cap)return;let pi=0,act=-1;cap.ws.forEach((w,k)=>{if(p>=w.s){pi=w.pi;act=k}});
- const P=$('#ncap p');if(pi!==lastPi){lastPi=pi;P.innerHTML=cap.out[pi].map(w=>`<span${KEY.test(w)?' class="k"':''}>${esc(w)}</span>`).join(' ')}
- const base=cap.ws.findIndex(w=>w.pi===pi);P.querySelectorAll('span').forEach((s,k)=>s.classList.toggle('on',base+k<=act))}
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function conta(el){if(el.dataset.feito)return;el.dataset.feito=1;const v=+el.dataset.cnt,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(v*eio(k)).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function frame(){requestAnimationFrame(frame);
+ if(tw){const k=Math.min(1,(performance.now()-tw.t0)/tw.ms);programmatic=true;scrollTo(0,tw.y0+(tw.y-tw.y0)*eio(k));if(k>=1)tw=null}
  if(!running||idx<0)return;
  const d=voice.duration||0,t=voice.currentTime||0;const p=d?Math.min(1,Math.max(0,(t-.15)/(d-.4))):0;
- renderCap(d?p:-1);
- const s=SEG[idx];
+ const s=SEG[idx],el=E(s.sec);
+ if(el){el.style.setProperty('--p',p.toFixed(3));$$('#'+s.sec+' .rv').forEach(r=>{if(!r.classList.contains('on')&&p>=+(r.dataset.at||0)-.001){r.classList.add('on');r.querySelectorAll('[data-cnt]').forEach(conta)}})}
  if(s.wait&&p>.42&&!goal&&!sheetAt)abreEscolha();
- if(!manual){const ft=s.from(),tt=s.to();const target=ft+(tt-ft)*ease(voice.ended?1:p);const y=scrollY;const ny=y+(target-y)*.075;if(Math.abs(target-y)>.6){programmatic=true;scrollTo(0,ny)}}
- if(idx===1){const dor=E('dor');const r=dor.getBoundingClientRect();const dp=Math.min(1,Math.max(0,-r.top/(r.height-vh())));dor.style.setProperty('--dp',dp);dor.style.setProperty('--eo',Math.min(1,Math.max(0,(p-.68)/.15)))}
- const target2=muted?0:(voice.paused||voice.ended?(SEG[idx].end?.4:.3):.12);vol+=(target2-vol)*.05;mus.volume=Math.max(0,Math.min(1,vol));
+ if(!manual&&!tw&&el&&el.offsetHeight>vh()*1.1){const y=alvoDe(s,voice.ended?1:p);if(Math.abs(y-scrollY)>1){programmatic=true;scrollTo(0,scrollY+(y-scrollY)*.06)}}
+ const target2=muted?0:(voice.paused||voice.ended?(s.end?.4:.3):.12);vol+=(target2-vol)*.05;mus.volume=Math.max(0,Math.min(1,vol));
 }
 let programmatic=false;
-voice.addEventListener('ended',()=>{const s=SEG[idx];if(!s||s.wait&&!goal)return;if(s.end){running=false;ended=true;document.body.classList.remove('locked');$('#ncap').style.opacity='0';return}
- advT=setTimeout(()=>{if(!manual&&!$('#nexit').classList.contains('on'))play(idx+1)},(s.hold||1)*1000)});
+voice.addEventListener('ended',()=>{const s=SEG[idx];if(!s||s.wait&&!goal)return;if(s.end){running=false;ended=true;document.body.classList.remove('locked');return}
+ advT=setTimeout(()=>{if(!manual&&!$('#nexit').classList.contains('on'))play(idx+1)},(s.hold||.6)*1000)});
 /* começar */
 $('#ngGo').addEventListener('click',()=>{
  $('#ng').classList.add('off');document.body.classList.remove('locked');$('#nmute').classList.add('on');mus.volume=0;mus.play().catch(()=>{});
@@ -114,14 +98,14 @@ $$('#nsheet .nch').forEach(b=>b.addEventListener('click',e=>{
  clearTimeout(chamaT);$('#nsheet').classList.remove('chama');
  goal=b.dataset.g;$('#nsheet').classList.remove('on');document.body.classList.remove('choosing');
  try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
- SEG.length=1;SEG.push(...(goal==='fam'?PF:PR));$('#dImg').src='https://kaiabishop.com.br/img/'+(goal==='fam'?'s-omega':'s-coq10')+'.webp';$('#dKick').textContent={fam:'Imagina',renda:'Imagina'}[goal];
+ SEG.length=1;SEG.push(...(goal==='fam'?PF:PR));document.body.classList.add('path-'+goal);
  track('objetivo_'+goal);try{window.posthog&&posthog.capture('convite_escolha',{porta:goal==='fam'?'desconto':'renda',versao:'3d'})}catch(_){}setTimeout(()=>play(1),500);
 }));
 /* rolagem manual pausa a narração */
-function pauseUser(){if(!running||manual)return;manual=true;voice.pause();clearTimeout(advT);$('#npill').classList.add('on')}
+function pauseUser(){if(!running||manual)return;manual=true;tw=null;voice.pause();clearTimeout(advT);$('#npill').classList.add('on')}
 ['wheel','touchmove'].forEach(ev=>addEventListener(ev,e=>{if(running&&!e.target.closest('#nsheet,#nexit'))pauseUser()},{passive:true}));
 addEventListener('keydown',e=>{if(running&&/Arrow|Page|Space|Home|End/.test(e.code))pauseUser()});
-$('#npill').addEventListener('click',()=>{manual=false;$('#npill').classList.remove('on');if(voice.ended){const s=SEG[idx];if(!(s.wait&&!goal)&&!s.end)play(idx+1)}else voice.play().catch(()=>{})});
+$('#npill').addEventListener('click',()=>{manual=false;$('#npill').classList.remove('on');if(SEG[idx])vaiPara(alvoDe(SEG[idx],0));if(voice.ended){const s=SEG[idx];if(!(s.wait&&!goal)&&!s.end)play(idx+1)}else voice.play().catch(()=>{})});
 $('#nmute').addEventListener('click',()=>{muted=!muted;voice.muted=muted;$('#nmute').style.opacity=muted?.5:1});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){voice.pause();mus.pause()}else if(running||ended){mus.play().catch(()=>{});if(running&&!manual&&!voice.ended)voice.play().catch(()=>{})}});
 /* pop-up de saída */
